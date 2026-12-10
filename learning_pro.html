@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ওয়েব শিখি – HTML CSS JavaScript</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--fs:1;--tx:#111827;--mu:#6b7280;--bd:#e5e7eb;--soft:#f6f7f9;--ac:#e44d26;--acs:#fdeee9;--acx:#fff;--code:#fff;--codetx:#1f2328;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body[data-s="css"]{--ac:#2965f1;--acs:#e8effe}
+body[data-s="js"]{--ac:#f0b400;--acs:#fff6d6;--acx:#111}
+body[data-s="py"]{--ac:#0d9488;--acs:#e6f6f4}body[data-s="java"]{--ac:#b91c1c;--acs:#fdeaea}body[data-s="proj"]{--ac:#db2777;--acs:#fde7f1}
+body[data-s="php"]{--ac:#7c3aed;--acs:#f0eafe}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:calc(17px*var(--fs))/1.8 "Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,sans-serif}
+.top,.tabs,.main{max-width:1100px;margin:0 auto;padding-left:16px;padding-right:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px}
+.logo b{display:block;font-size:28px;line-height:1.3}
+.logo span{color:var(--mu);font-size:15px}
+.pg{min-width:200px;flex:0 1 280px}
+.prog{height:10px;background:var(--soft);border-radius:8px;overflow:hidden;border:1px solid var(--bd)}
+.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.pg small{color:var(--mu);font-size:13px}
+.tabs{display:flex;gap:10px;padding-top:16px;padding-bottom:6px;flex-wrap:wrap}
+.tab,.btn,.list button{font-family:inherit;cursor:pointer;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd)}
+.tab{display:flex;align-items:center;gap:8px;padding:4px 20px;border-radius:12px;font-size:17px;font-weight:700}
+.tab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc)}
+.tab.k-html{--tc:#e44d26;--tt:#fff}.tab.k-css{--tc:#2965f1;--tt:#fff}.tab.k-js{--tc:#f0b400;--tt:#111}.tab.k-py{--tc:#0d9488;--tt:#fff}.tab.k-java{--tc:#b91c1c;--tt:#fff}.tab.k-proj{--tc:#db2777;--tt:#fff}.tab.k-php{--tc:#7c3aed;--tt:#fff}
+.tab.on{background:var(--tc);border-color:var(--tc);color:var(--tt)}
+.tab.on::before{background:var(--tt)}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px;padding-bottom:40px}
+.list{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding-bottom:6px}
+.list button{flex:none;white-space:nowrap;padding:2px 16px;border-radius:999px;font-size:calc(15px*var(--fs));line-height:1.6}
+.list button.on{background:var(--acs);border-color:var(--ac);font-weight:700}
+.list button.done::after{content:" ✓";color:var(--ac)}
+.card{min-width:0}
+.card h2{margin:0;font-size:calc(26px*var(--fs));border-left:6px solid var(--ac);padding-left:12px}
+.card p{margin:8px 0;color:var(--mu)}
+.card code{background:var(--soft);padding:0 6px;border-radius:5px;font-size:calc(15px*var(--fs));color:var(--tx);border:1px solid var(--bd)}
+.task{margin:10px 0 16px;padding:8px 14px;background:var(--acs);border-radius:10px;font-size:calc(16px*var(--fs))}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.win{border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg);min-width:0}
+.wh{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--soft);border-bottom:1px solid var(--bd);font-size:14px;font-weight:600;color:var(--mu)}
+.wh i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wh i+i{background:#febc2e}.wh i+i+i{background:#28c840;margin-right:6px}
+.ed{position:relative;height:300px;background:var(--code)}
+.ed pre,.ed textarea{position:absolute;inset:0;margin:0;width:100%;height:100%;padding:12px;border:0;font:calc(13.5px*var(--fs))/1.6 ui-monospace,Menlo,Consolas,"Hind Siliguri",monospace;white-space:pre;tab-size:2;font-variant-ligatures:none}
+.ed pre{pointer-events:none;overflow:hidden;color:var(--codetx)}
+.ed textarea{background:transparent;color:transparent;caret-color:var(--tx);resize:none;outline:0;overflow:auto;z-index:1}
+iframe{display:block;width:100%;height:300px;border:0;background:#fff}
+.t-tag{color:#c2185b;font-weight:600}.t-attr{color:#e65100}.t-str{color:#2e7d32}.t-cm{color:#8a8a8a;font-style:italic}.t-kw{color:#6a1b9a;font-weight:600}.t-num{color:#0277bd}.t-pr{color:#0277bd}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.row.nav{justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--bd)}
+.btn{padding:3px 18px;border-radius:10px;font-size:16px;font-weight:600}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+.tools{display:flex;gap:6px}.tools .btn{padding:0 12px;font-size:16px}
+:root[data-th="dark"]{--bg:#0f1115;--tx:#e8eaed;--mu:#9aa0a6;--bd:#30343c;--soft:#1a1d23;--code:#14171c;--codetx:#e8eaed;color-scheme:dark}
+:root[data-th="dark"] body[data-s="html"]{--acs:#3a1f17}
+:root[data-th="dark"] body[data-s="css"]{--acs:#16233f}
+:root[data-th="dark"] body[data-s="js"]{--acs:#3a3210}
+:root[data-th="dark"] body[data-s="py"]{--acs:#12312e}:root[data-th="dark"] body[data-s="java"]{--acs:#3a1717}:root[data-th="dark"] body[data-s="proj"]{--acs:#3d1428}
+:root[data-th="dark"] body[data-s="php"]{--acs:#2a1f4a}
+:root[data-th="dark"] .t-tag{color:#ff7ab2}:root[data-th="dark"] .t-attr{color:#ffab70}:root[data-th="dark"] .t-str{color:#7ee787}:root[data-th="dark"] .t-cm{color:#8b949e}:root[data-th="dark"] .t-kw{color:#d2a8ff}:root[data-th="dark"] .t-num,:root[data-th="dark"] .t-pr{color:#79c0ff}
+@media (max-width:780px){.main{grid-template-columns:1fr}.list{flex-direction:row;overflow-x:auto;padding-bottom:4px}.list button{flex:none;border-radius:999px}.duo{grid-template-columns:1fr}.ed,iframe{height:260px}}
+.task b{display:block;margin-bottom:2px}.tk{display:flex;gap:10px;align-items:flex-start;margin-top:4px;cursor:pointer}.tk input{margin-top:10px;width:18px;height:18px;accent-color:var(--ac);flex:none}.tk input:checked+span{text-decoration:line-through;opacity:.6}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo"><b>ওয়েব শিখি</b><span>ধাপে ধাপে HTML, CSS, JavaScript, Python, Java ও PHP শিখুন</span></div><div class="tools"><button class="btn" id="fm" aria-label="লেখা ছোট করুন">A−</button><button class="btn" id="fp" aria-label="লেখা বড় করুন">A+</button><button class="btn" id="th" aria-label="ডার্ক মোড">🌙</button></div><div class="pg"><div class="prog"><i id="pb"></i></div><small id="pt"></small></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="main">
+<aside class="list" id="list"></aside>
+<section class="card">
+<h2 id="ttl"></h2>
+<div id="desc"></div>
+<div class="task" id="task"></div>
+<div class="duo">
+<div class="win"><div class="wh"><i></i><i></i><i></i><span>✏️ কোড (বদলে দেখুন)</span></div><div class="ed"><pre id="hl" aria-hidden="true"></pre><textarea id="ed" spellcheck="false"></textarea></div></div>
+<div class="win"><div class="wh"><i></i><i></i><i></i><span id="rh">👀 ফলাফল</span></div><iframe id="pv" sandbox="allow-scripts allow-popups"></iframe></div>
+</div>
+<div class="row"><button class="btn p" id="run">▶ চালান</button><button class="btn" id="reset">↺ আগের মতো করুন</button></div>
+<div class="row nav"><button class="btn" id="prev">← আগের পাঠ</button><button class="btn" id="done"></button><button class="btn p" id="next">পরের পাঠ →</button></div>
+</section>
+</div>
+<script>
+var L={
+html:[
+{t:"১. HTML কী? (পেজের কাঠামো)",d:"<p>প্রতিটি HTML পেজের একটি নির্দিষ্ট কাঠামো থাকে। <code>&lt;head&gt;</code> এ পেজের তথ্য (নাম, অক্ষরের ধরন) থাকে। <code>&lt;body&gt;</code> এর ভেতরের সবকিছু পেজে দেখা যায়। <code>lang=\"bn\"</code> বলে পেজটি বাংলা, আর <code>charset=\"UTF-8\"</code> বাংলা অক্ষর ঠিকমতো দেখায়।</p>",k:"<title> আর <h1> এ নিজের নাম লিখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <!-- বাংলা অক্ষর ঠিকমতো দেখানোর জন্য -->
+  <meta charset="UTF-8">
+  <!-- ব্রাউজারের ট্যাবে এই নাম দেখায় -->
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <h1>বড় শিরোনাম (h1)</h1>
+  <h2>মাঝারি শিরোনাম (h2)</h2>
+  <h3>ছোট শিরোনাম (h3)</h3>
+
+  <p>এটি একটি প্যারাগ্রাফ। এখানে যেকোনো লেখা লিখতে পারেন।</p>
+
+  <p>
+    আরেকটি প্যারাগ্রাফ।
+    <br>
+    এটি নতুন লাইনে (br)।
+  </p>
+
+  <!-- একটি আড়াআড়ি দাগ -->
+  <hr>
+
+</body>
+</html>`},
+{t:"২. শিরোনাম ও অনুচ্ছেদ",d:"<p><code>&lt;h1&gt;</code> থেকে <code>&lt;h6&gt;</code> পর্যন্ত শিরোনাম আছে (h1 সবচেয়ে বড়)। <code>&lt;b&gt;</code> লেখা মোটা করে, <code>&lt;i&gt;</code> বাঁকা করে।</p>",k:"একটি নতুন <h3> যোগ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <!-- সবচেয়ে বড় -->
+  <h1>বড় শিরোনাম</h1>
+  <!-- একটু ছোট -->
+  <h2>মাঝারি শিরোনাম</h2>
+  <!-- b মোটা করে, i বাঁকা করে -->
+  <p>এটা <b>মোটা</b> আর এটা <i>বাঁকা</i> লেখা।</p>
+  <p>নতুন লাইনের জন্য নতুন p ট্যাগ।</p>
+  <p>লাইন ভাঙতে<br>br ট্যাগ লাগে।</p>
+
+</body>
+</html>`},
+{t:"৩. লিংক ও ছবি",d:"<p><code>&lt;a href=\"...\"&gt;</code> দিয়ে লিংক হয়। <code>&lt;img src=\"...\"&gt;</code> দিয়ে ছবি দেখানো হয়। <code>alt</code> হলো ছবির বর্ণনা।</p>",k:"লিংকের লেখাটা বদলে দিন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <!-- href এ ঠিকানা, target="_blank" মানে নতুন ট্যাবে খুলবে -->
+  <a href="https://bn.wikipedia.org" target="_blank">উইকিপিডিয়ায় যান</a>
+  <br><br>
+  <!-- src এ ছবির ঠিকানা, width দিয়ে চওড়া ঠিক করা যায় -->
+  <img width="120" alt="ছবি" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='black'/%3E%3Ctext x='60' y='46' fill='white' font-size='18' text-anchor='middle'%3EIMG%3C/text%3E%3C/svg%3E">
+
+</body>
+</html>`},
+{t:"৪. তালিকা",d:"<p><code>&lt;ul&gt;</code> দিয়ে বুলেট তালিকা, <code>&lt;ol&gt;</code> দিয়ে নম্বর দেওয়া তালিকা হয়। প্রতিটি আইটেম <code>&lt;li&gt;</code> এর ভেতরে থাকে।</p>",k:"আরও দুটি ফলের নাম যোগ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <h3>পছন্দের ফল</h3>
+  <!-- ul = বুলেট তালিকা -->
+  <ul>
+    <li>আম</li>
+    <li>জাম</li>
+  </ul>
+  <h3>সকালের কাজ</h3>
+  <!-- ol = নম্বর দেওয়া তালিকা -->
+  <ol>
+    <li>ঘুম থেকে উঠি</li>
+    <li>পড়তে বসি</li>
+  </ol>
+
+</body>
+</html>`},
+{t:"৫. ফর্ম ও বোতাম",d:"<p><code>&lt;input&gt;</code> এ ব্যবহারকারী লিখতে পারে, <code>&lt;button&gt;</code> এ ক্লিক করতে পারে। <code>&lt;select&gt;</code> দিয়ে ড্রপডাউন হয়।</p>",k:"placeholder এর লেখা বদলে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <label>নাম:</label>
+  <!-- placeholder হলো বক্সের ভেতরের হালকা ইঙ্গিত -->
+  <input type="text" placeholder="আপনার নাম">
+  <br><br>
+  <!-- select হলো ড্রপডাউন, option হলো তার বিকল্প -->
+  <select><option>বাংলাদেশ</option><option>ভারত</option></select>
+  <br><br>
+  <button>পাঠান</button>
+
+</body>
+</html>`},
+{t:"৬. পেজের সঠিক কাঠামো (অ্যাডভান্স)",d:"<p>পেশাদার পেজে <b>অর্থবহ ট্যাগ</b> ব্যবহার হয়: <code>header</code> (মাথা), <code>nav</code> (মেনু), <code>main</code> (মূল অংশ), <code>section</code> (ভাগ), <code>footer</code> (পায়ের অংশ)। এতে কোড পড়া সহজ হয়।</p>",k:"আরেকটি section যোগ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <!-- পেজের মাথা -->
+  <header><h1>আমার ব্লগ</h1></header>
+  <!-- মেনু -->
+  <nav>
+    <a href="#">হোম</a> | <a href="#">সম্পর্কে</a>
+  </nav>
+  <!-- মূল অংশ -->
+  <main>
+    <section>
+      <h2>প্রথম লেখা</h2>
+      <p>এখানে লেখার বিষয়বস্তু থাকবে।</p>
+    </section>
+    <section>
+      <h2>দ্বিতীয় লেখা</h2>
+      <p>আরও কিছু কথা।</p>
+    </section>
+  </main>
+  <!-- পায়ের অংশ -->
+  <footer><hr>© ২০২৬ আমার ব্লগ</footer>
+
+</body>
+</html>`},
+{t:"৭. টেবিল (অ্যাডভান্স)",d:"<p><code>&lt;table&gt;</code> টেবিল, <code>&lt;tr&gt;</code> সারি, <code>&lt;th&gt;</code> শিরোনামের ঘর, <code>&lt;td&gt;</code> সাধারণ ঘর।</p>",k:"আরেকজন ছাত্রের সারি যোগ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <table border="1" cellpadding="8">
+    <!-- tr = একটি সারি -->
+    <tr>
+      <!-- th = শিরোনামের ঘর -->
+      <th>নাম</th><th>বিষয়</th><th>নম্বর</th>
+    </tr>
+    <tr>
+      <!-- td = সাধারণ ঘর -->
+      <td>রহিম</td><td>গণিত</td><td>৮০</td>
+    </tr>
+    <tr>
+      <td>করিম</td><td>বিজ্ঞান</td><td>৭৫</td>
+    </tr>
+  </table>
+
+</body>
+</html>`},
+{t:"৮. ভালো ফর্ম (অ্যাডভান্স)",d:"<p><code>required</code> দিলে ঘর ফাঁকা রেখে জমা দেওয়া যায় না। <code>type=\"email\"</code> ইমেইল যাচাই করে। চেকবক্স ও রেডিও বোতাম দিয়ে পছন্দ নেওয়া হয়। একই <code>name</code> থাকলে রেডিওর একটিই বাছা যায়।</p>",k:"আরেকটি শহরের রেডিও বোতাম যোগ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <form>
+    <!-- label এর ভেতরে input রাখলে লেখায় চাপলেও কাজ করে -->
+    <label>ইমেইল: <input type="email" required></label><br><br>
+    <!-- checkbox: একাধিক বাছা যায় -->
+    <label><input type="checkbox"> শর্তে রাজি</label><br><br>
+    <!-- radio: name এক হলে একটিই বাছা যায় -->
+    <label><input type="radio" name="shohor"> ঢাকা</label>
+    <label><input type="radio" name="shohor"> চট্টগ্রাম</label><br><br>
+    <!-- textarea: বড় লেখার ঘর -->
+    <textarea placeholder="মন্তব্য লিখুন" rows="3"></textarea><br><br>
+    <button type="submit">জমা দিন</button>
+  </form>
+
+</body>
+</html>`},
+{t:"৯. ইন্টারঅ্যাকটিভ ট্যাগ (অ্যাডভান্স)",d:"<p>কিছু ট্যাগ JavaScript ছাড়াই কাজ করে: <code>details</code> খোলে-বন্ধ হয়, <code>progress</code> অগ্রগতি দেখায়, <code>meter</code> মাপ দেখায়, <code>mark</code> লেখা হাইলাইট করে।</p>",k:"progress এর value ৩০ করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <!-- details: চাপলে খোলে আর বন্ধ হয় -->
+  <details>
+    <summary>উত্তর দেখতে চাপুন</summary>
+    <p>২ + ২ = ৪</p>
+  </details>
+  <br>
+  <!-- progress: কাজ কতটা হলো (value / max) -->
+  কাজ: <progress value="70" max="100"></progress>
+  <br><br>
+  <!-- meter: একটি মাপ, যেমন ব্যাটারি -->
+  ব্যাটারি: <meter value="0.3" low="0.4" optimum="1"></meter>
+  <br><br>
+  <!-- mark দিয়ে হাইলাইট; abbr এ মাউস রাখলে পুরো নাম দেখায় -->
+  <p>এটা <mark>গুরুত্বপূর্ণ</mark> কথা। <abbr title="HyperText Markup Language">HTML</abbr> এ মাউস রাখুন।</p>
+
+</body>
+</html>`},
+{t:"১০. নানা ধরনের ইনপুট (অ্যাডভান্স)",d:"<p><code>type</code> বদলালেই ইনপুটের ধরন বদলে যায়: রং বাছা, তারিখ, সংখ্যা, স্লাইডার। <code>datalist</code> দিয়ে লেখার সময় পরামর্শ দেখানো যায়।</p>",k:"স্লাইডারের সর্বোচ্চ মান ২০০ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <!-- input এর type বদলালে ধরনও বদলায় -->
+  রং: <input type="color" value="#e44d26"><br><br>
+  তারিখ: <input type="date"><br><br>
+  <!-- min আর max দিয়ে সীমা ঠিক করা যায় -->
+  সংখ্যা (১-১০): <input type="number" min="1" max="10" value="5"><br><br>
+  <!-- range: স্লাইডার -->
+  ভলিউম: <input type="range" min="0" max="100" value="40"><br><br>
+  <!-- datalist: লিখলে পরামর্শ আসে, list দিয়ে জুড়ে দিই -->
+  শহর: <input list="shohor" placeholder="লিখুন...">
+  <datalist id="shohor">
+    <option value="ঢাকা"><option value="চট্টগ্রাম"><option value="সিলেট">
+  </datalist>
+
+</body>
+</html>`}
+],
+css:[
+{t:"১. রং ও লেখার আকার",d:"<p>CSS দিয়ে নকশা করা হয়। নিয়ম লেখার ধরন: <code>নির্বাচক { property: মান; }</code>। <code>color</code> লেখার রং, <code>background</code> পেছনের রং, <code>font-size</code> লেখার আকার।</p>",k:"h1 এর রং <code>red</code> করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    /* CSS এর মন্তব্য এভাবে লিখি */
+    /* সব h1 নীল আর বড় */
+    h1 { color: blue; font-size: 32px; }
+    /* সব p এর লেখা ধূসর, পেছনে হলুদ */
+    p  { color: gray; background: yellow; }
+  </style>
+</head>
+<body>
+
+  <h1>রঙিন শিরোনাম</h1>
+  <p>একটি সুন্দর অনুচ্ছেদ</p>
+
+</body>
+</html>`},
+{t:"২. ক্লাস, বর্ডার ও ফাঁক",d:"<p>ক্লাস দিয়ে আলাদা আলাদা এলিমেন্ট সাজানো যায়। CSS-এ <code>.নাম</code> লিখে ক্লাস ধরা হয়। <code>padding</code> ভেতরের ফাঁক, <code>margin</code> বাইরের ফাঁক।</p>",k:"border-radius ৩০px করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    .box {
+      /* ৩px মোটা সবুজ দাগ */
+      border: 3px solid green;
+      /* লেখা আর দাগের মাঝের ফাঁক */
+      padding: 16px;
+      /* বক্সের বাইরের ফাঁক */
+      margin: 10px;
+      /* কোণা গোল করা */
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- class="box" দিয়ে দুটি div এ একই নকশা -->
+  <div class="box">বক্স ১</div>
+  <div class="box">বক্স ২</div>
+
+</body>
+</html>`},
+{t:"৩. ফ্লেক্সবক্স (সাজানো)",d:"<p><code>display: flex</code> দিলে ভেতরের এলিমেন্টগুলো পাশাপাশি বসে। <code>gap</code> ফাঁক রাখে, <code>justify-content</code> ডানে-বামে সাজায়।</p>",k:"justify-content: center করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    .row {
+      /* পাশাপাশি সাজাও */
+      display: flex;
+      /* প্রতিটির মাঝে ফাঁক */
+      gap: 10px;
+      /* সমান দূরত্বে ছড়াও */
+      justify-content: space-between;
+    }
+    .item { background: #333; color: white; padding: 20px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="row">
+    <div class="item">ক</div>
+    <div class="item">খ</div>
+    <div class="item">গ</div>
+  </div>
+
+</body>
+</html>`},
+{t:"৪. হোভার ও বোতামের নকশা",d:"<p><code>:hover</code> মানে মাউস ওপরে গেলে কী হবে। <code>transition</code> দিলে বদলটা মসৃণ হয়। <code>transform: scale()</code> আকার বাড়ায়।</p>",k:"হোভারের রং <code>orange</code> করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    button {
+      background: teal; color: white; border: 0;
+      padding: 12px 24px; border-radius: 8px; font-size: 16px;
+      /* বদলটা ০.৩ সেকেন্ডে ধীরে হবে */
+      transition: .3s;
+    }
+    /* মাউস ওপরে গেলে */
+    button:hover {
+      background: purple;
+      /* ১.১ গুণ বড় */
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <button>আমাকে ছুঁয়ে দেখুন</button>
+
+</body>
+</html>`},
+{t:"৫. গ্রিড (অ্যাডভান্স)",d:"<p><code>display: grid</code> দিয়ে সারি ও কলামের ছক বানানো যায়। <code>repeat(3, 1fr)</code> মানে ৩টি সমান কলাম। <code>span</code> দিয়ে একটি ঘর একাধিক কলাম জুড়ে থাকে।</p>",k:"কলাম ৪টি করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    .grid {
+      /* গ্রিড চালু */
+      display: grid;
+      /* ৩টি সমান কলাম */
+      grid-template-columns: repeat(3, 1fr);
+      /* ঘরের মাঝে ফাঁক */
+      gap: 10px;
+    }
+    .cell { background: #eee; padding: 20px; text-align: center; border-radius: 8px; }
+    /* ২ কলাম জুড়ে */
+    .wide { grid-column: span 2; background: gold; }
+  </style>
+</head>
+<body>
+
+  <div class="grid">
+    <div class="cell wide">১ (চওড়া)</div>
+    <div class="cell">২</div>
+    <div class="cell">৩</div>
+    <div class="cell">৪</div>
+    <div class="cell">৫</div>
+  </div>
+
+</body>
+</html>`},
+{t:"৬. রেসপনসিভ ডিজাইন (অ্যাডভান্স)",d:"<p><code>@media</code> দিয়ে পর্দার মাপ অনুযায়ী আলাদা নিয়ম দেওয়া যায়। এতে একই পেজ ফোন ও কম্পিউটার দুটোতেই সুন্দর দেখায়।</p>",k:"রং ও ৪০০px সংখ্যাটা বদলে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    .box { background: tomato; color: white; padding: 20px; text-align: center; font-size: 22px; }
+    /* পর্দার চওড়া ৪০০px বা কম হলে নিচের নিয়ম চলবে */
+    @media (max-width: 400px) {
+      .box { background: seagreen; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">ব্রাউজার ছোট করলে রং বদলাবে</div>
+
+</body>
+</html>`},
+{t:"৭. অ্যানিমেশন (অ্যাডভান্স)",d:"<p><code>@keyframes</code> দিয়ে শুরু ও শেষের অবস্থা লিখলে CSS নিজে মাঝের ধাপ বানিয়ে নেয়। <code>animation</code> দিয়ে সেটা চালানো হয়।</p>",k:"১s এর জায়গায় ২s করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    .ball {
+      width: 60px; height: 60px;
+      background: crimson; border-radius: 50%;
+      /* নাম, সময়, বারবার, আসা-যাওয়া */
+      animation: lafai 1s infinite alternate;
+    }
+    /* keyframes: শুরু (from) আর শেষ (to) এর অবস্থা */
+    @keyframes lafai {
+      from { transform: translateY(0); }
+      to   { transform: translateY(100px); background: orange; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ball"></div>
+
+</body>
+</html>`},
+{t:"৮. CSS ভ্যারিয়েবল (অ্যাডভান্স)",d:"<p><code>--নাম</code> দিয়ে ভ্যারিয়েবল বানিয়ে <code>var(--নাম)</code> দিয়ে ব্যবহার করা যায়। একটি জায়গায় বদলালেই সব বদলে যায়, তাই থিম বানানো সহজ হয়।</p>",k:"--main এর রং <code>crimson</code> করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    /* :root এ ভ্যারিয়েবল রাখি। --নাম দিয়ে বানাই */
+    :root { --main: #2965f1; --radius: 12px; }
+    .card { border: 2px solid var(--main); border-radius: var(--radius); padding: 16px; margin-bottom: 10px; }
+    /* var(--main) দিয়ে ব্যবহার */
+    .card h3 { color: var(--main); margin: 0 0 6px; }
+    .btn { background: var(--main); color: white; border: 0; border-radius: var(--radius); padding: 8px 16px; }
+  </style>
+</head>
+<body>
+
+  <div class="card"><h3>কার্ড ১</h3><p>--main বদলালে সব বদলাবে</p><button class="btn">বোতাম</button></div>
+  <div class="card"><h3>কার্ড ২</h3><p>একই রং, একই গোল কোণা</p></div>
+
+</body>
+</html>`},
+{t:"৯. পজিশন ও z-index (অ্যাডভান্স)",d:"<p><code>position: relative</code> দিলে ভেতরের <code>absolute</code> এলিমেন্ট তার কোণা ধরে বসে। <code>z-index</code> ঠিক করে কে ওপরে থাকবে।</p>",k:"দ্বিতীয় বক্সের z-index ৩ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    .area { position: relative; width: 230px; height: 150px; background: #eee; border-radius: 10px; margin: 14px; }
+    /* absolute: মা (relative) এর কোণা থেকে মাপা হয় */
+    .badge { position: absolute; top: -10px; right: -10px; background: red; color: white; padding: 0 10px; border-radius: 999px; }
+    .a, .b { position: absolute; width: 90px; height: 90px; border-radius: 10px; }
+    /* বেশি z-index মানে ওপরে */
+    .a { background: tomato; top: 25px; left: 20px; z-index: 2; }
+    .b { background: skyblue; top: 50px; left: 70px; z-index: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="area">
+    <span class="badge">৩</span>
+    <div class="a"></div>
+    <div class="b"></div>
+  </div>
+
+</body>
+</html>`},
+{t:"১০. গ্রেডিয়েন্ট, ছায়া ও ::before (অ্যাডভান্স)",d:"<p><code>linear-gradient</code> দুই রঙের মিশ্রণ বানায়। <code>box-shadow</code> ছায়া দেয়। <code>::before</code> ও <code>::after</code> দিয়ে HTML না লিখেই নতুন অংশ জোড়া যায়।</p>",k:"গ্রেডিয়েন্টের রং দুটি বদলে দিন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    .card {
+      position: relative;
+      /* কোণ, রং ১, রং ২ */
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white; padding: 28px; border-radius: 16px;
+      /* ডানে বামে, ওপরে নিচে, ঝাপসা, রং */
+      box-shadow: 0 8px 20px rgba(0,0,0,.3);
+    }
+    /* লেখার আগে তারা বসে */
+    .card::before { content: "★ "; color: gold; }
+    /* এই ট্যাগ HTML এ লিখিনি */
+    .card::after {
+      content: "নতুন"; position: absolute; top: 10px; right: 10px;
+      background: gold; color: #333; padding: 0 8px; border-radius: 6px; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">স্পেশাল অফার</div>
+
+</body>
+</html>`}
+],
+js:[
+{t:"১. ভ্যারিয়েবল",d:"<p>JavaScript দিয়ে পেজে <b>কাজ</b> করানো যায়। <code>let</code> দিয়ে ভ্যারিয়েবল (তথ্য রাখার বাক্স) বানানো হয়। <code>document.write</code> পেজে লেখা দেখায়। <code>//</code> দিয়ে মন্তব্য লেখা হয়।</p>",k:"naam এর জায়গায় নিজের নাম দিন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <script>
+    // let দিয়ে বাক্স বানাই, = দিয়ে মান রাখি
+    let naam = "রহিম";
+    let boyosh = 20;
+    // + দিয়ে লেখা আর ভ্যারিয়েবল জোড়া লাগাই
+    document.write("আমার নাম " + naam + ", বয়স " + boyosh);
+  <\/script>
+
+</body>
+</html>`},
+{t:"২. বোতামে ক্লিক",d:"<p><code>onclick</code> দিয়ে বোতাম চাপলে একটি ফাংশন চালানো যায়। <code>getElementById</code> দিয়ে পেজের কোনো এলিমেন্ট ধরা যায়।</p>",k:"বার্তাটা বদলে দিন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <!-- চাপলে hello() চলবে -->
+  <button onclick="hello()">ক্লিক করুন</button>
+  <!-- খালি জায়গা, id দিয়ে চেনা যাবে -->
+  <p id="msg"></p>
+  <script>
+    // function হলো কাজের একটি দল, নাম ধরে ডাকলে চলে
+    function hello() {
+      // id="msg" ওয়ালা এলিমেন্টের লেখা বদলাই
+      document.getElementById("msg").innerText = "হ্যালো! আপনি ক্লিক করেছেন 🎉";
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"৩. যদি / নাহলে (if / else)",d:"<p><code>if</code> দিয়ে শর্ত যাচাই করা হয়: শর্ত ঠিক হলে একটা কাজ, না হলে অন্য কাজ। <code>&gt;=</code> মানে বড় বা সমান।</p>",k:"number কে ৫০ এর কম বা বেশি করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <script>
+    let number = 75;
+    // শর্ত ঠিক হলে প্রথম অংশ, না হলে else এর অংশ চলে
+    if (number >= 40) {
+      document.write("পাস! 🎉");
+    } else {
+      document.write("ফেল 😢");
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"৪. লুপ ও অ্যারে",d:"<p>অ্যারেতে অনেকগুলো মান থাকে। <code>for</code> লুপ দিয়ে প্রতিটি মানে একে একে যাওয়া যায়। অ্যারের গণনা ০ থেকে শুরু হয়।</p>",k:"অ্যারেতে আরেকটি ফল যোগ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <ul id="list"></ul>
+  <script>
+    // [ ] এর ভেতরে অনেকগুলো মান = অ্যারে
+    let fol = ["আম", "জাম", "কলা"];
+    // i শুরু ০ থেকে, অ্যারের দৈর্ঘ্যের কম পর্যন্ত, প্রতিবার ১ করে বাড়ে
+    for (let i = 0; i < fol.length; i++) {
+      // fol[i] হলো i নম্বর ঘরের মান; প্রতিবার একটি li জোড়া হয়
+      document.getElementById("list").innerHTML += "<li>" + fol[i] + "</li>";
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"৫. ছোট কাউন্টার অ্যাপ",d:"<p>এবার সব মিলিয়ে একটি ছোট অ্যাপ! HTML, CSS ও JavaScript একসঙ্গে। <code>+=</code> মানে বর্তমান মানের সাথে যোগ করা।</p>",k:"+১ এর জায়গায় +৫ করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    body{text-align:center;font-family:sans-serif}
+    #n{font-size:48px;margin:10px}
+    button{font-size:20px;padding:8px 18px;border-radius:8px}
+  </style>
+</head>
+<body>
+
+  <div id="n">0</div>
+  <!-- বোতাম চাপলে change() এ -১ বা +১ পাঠাই -->
+  <button onclick="change(-1)">-১</button>
+  <button onclick="change(1)">+১</button>
+  <script>
+    let count = 0;
+    // x হলো পাঠানো সংখ্যা
+    function change(x) {
+      // count = count + x
+      count += x;
+      document.getElementById("n").innerText = count;
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"৬. ইনপুট থেকে মান নেওয়া (অ্যাডভান্স)",d:"<p>বক্সে ব্যবহারকারী যা লেখে তা <code>.value</code> দিয়ে পাওয়া যায়। <code>শর্ত ? ক : খ</code> হলো ছোট করে লেখা if/else। <code>new Date()</code> দিয়ে এখনকার সময় জানা যায়।</p>",k:"১২ এর জায়গায় ১৮ করে দেখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <input id="naam" placeholder="আপনার নাম">
+  <button onclick="greet()">শুভেচ্ছা</button>
+  <h3 id="out"></h3>
+  <script>
+    function greet() {
+      // বক্সের লেখা নিই
+      let naam = document.getElementById("naam").value;
+      // এখন কয়টা বাজে (০-২৩)
+      let ghonta = new Date().getHours();
+      // ? : হলো ছোট if/else: ১২ এর কম হলে প্রথমটা, না হলে দ্বিতীয়টা
+      let shuru = ghonta < 12 ? "সুপ্রভাত" : "শুভ অপরাহ্ন";
+      document.getElementById("out").innerText = shuru + ", " + naam + "!";
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"৭. টু-ডু লিস্ট (অ্যাডভান্স)",d:"<p><code>createElement</code> দিয়ে নতুন এলিমেন্ট বানানো যায়, <code>appendChild</code> দিয়ে পেজে জোড়া যায়। <code>addEventListener</code> হলো ঘটনার (যেমন ক্লিক) জন্য অপেক্ষা করার আধুনিক উপায়।</p>",k:"আইটেমে ক্লিক করলে লাল রং হোক, এমন করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <input id="inp" placeholder="কাজ লিখুন">
+  <button id="add">যোগ করুন</button>
+  <ul id="list"></ul>
+  <script>
+    // এলিমেন্টগুলো ধরে রাখি (const মানে বদলাবে না)
+    const inp = document.getElementById("inp");
+    const list = document.getElementById("list");
+    // বোতামে ক্লিক করলে এই ফাংশন চলবে
+    document.getElementById("add").addEventListener("click", function () {
+      // ফাঁকা হলে কিছু না করে থেমে যাই
+      if (inp.value.trim() === "") return;
+      const li = document.createElement("li"); // নতুন li বানাই
+      // তাতে লেখা বসাই
+      li.innerText = inp.value;
+      // li তে ক্লিক করলে লেখা কেটে যাবে
+      li.onclick = function () { li.style.textDecoration = "line-through"; };
+      // তালিকায় জুড়ে দিই
+      list.appendChild(li);
+      // বক্স খালি করি
+      inp.value = "";
+    });
+  <\/script>
+
+</body>
+</html>`},
+{t:"৮. ফাংশন, map ও filter (অ্যাডভান্স)",d:"<p><code>return</code> দিয়ে ফাংশন ফলাফল ফেরত দেয়। <code>map</code> অ্যারের প্রতিটি মান বদলে নতুন অ্যারে বানায়, <code>filter</code> শর্ত মেলে এমন মান রাখে।</p>",k:"filter এ ৩ এর চেয়ে বড় সংখ্যা রাখুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <p id="out"></p>
+  <script>
+    let numbers = [1, 2, 3, 4, 5, 6];
+    // map: প্রতিটি সংখ্যাকে ২ দিয়ে গুণ করে নতুন অ্যারে
+    let double = numbers.map(function (n) { return n * 2; });
+    // filter: শুধু জোড় সংখ্যা রাখি (% হলো ভাগশেষ)
+    let even = numbers.filter(function (n) { return n % 2 === 0; });
+    // নিজের ফাংশন: অ্যারের সব সংখ্যা যোগ করে
+    function sum(arr) {
+      let total = 0;
+      // for...of: অ্যারের প্রতিটি মান
+      for (let n of arr) total += n;
+      // return = ফলাফল ফেরত দাও
+      return total;
+    }
+    document.getElementById("out").innerText =
+      "দ্বিগুণ: " + double + " | জোড়: " + even + " | যোগফল: " + sum(numbers);
+  <\/script>
+
+</body>
+</html>`},
+{t:"৯. সময় ও টাইমার (অ্যাডভান্স)",d:"<p><code>setInterval</code> প্রতি নির্দিষ্ট সময় পরপর একটি কাজ বারবার চালায় (১০০০ = ১ সেকেন্ড)। <code>clearInterval</code> সেটা থামায়। <code>setTimeout</code> একবার দেরিতে চালায়।</p>",k:"কাউন্টডাউন ১০ থেকে শুরু করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <h2 id="ghori"></h2>
+  <button onclick="start()">কাউন্টডাউন শুরু</button>
+  <p id="msg"></p>
+  <script>
+    function ghori() {
+      // এখনকার সময় বাংলায় দেখাই
+      document.getElementById("ghori").innerText = new Date().toLocaleTimeString("bn-BD");
+    }
+    ghori();
+    // প্রতি ১ সেকেন্ডে ghori() চলবে
+    setInterval(ghori, 1000);
+    function start() {
+      let t = 5;
+      const id = setInterval(function () {
+        document.getElementById("msg").innerText = t > 0 ? t : "শেষ!";
+        // clearInterval: বারবার চলা থামায়
+        if (t === 0) clearInterval(id);
+        t--;
+      }, 1000);
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"১০. অবজেক্ট ও forEach (অ্যাডভান্স)",d:"<p>অবজেক্টে একটি জিনিসের অনেক তথ্য <code>নাম: মান</code> আকারে থাকে। <code>.</code> দিয়ে মান পাওয়া যায়। অবজেক্টের অ্যারে দিয়ে আসল অ্যাপের ডেটা সাজানো হয়।</p>",k:"আরেকজন ছাত্র যোগ করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+</head>
+<body>
+
+  <div id="out"></div>
+  <script>
+    // object: { নাম: মান } আকারে একটি জিনিসের তথ্য
+    let student = { naam: "রহিম", boyosh: 18 };
+    // object এর অ্যারে: অনেক জিনিসের তালিকা
+    let students = [
+      { naam: "রহিম", number: 80 },
+      { naam: "করিম", number: 35 },
+      { naam: "সালমা", number: 92 }
+    ];
+    // . দিয়ে ভেতরের মান পাই
+    let html = "<p>" + student.naam + " (" + student.boyosh + " বছর)</p>";
+    // forEach: প্রতিটি object এর জন্য একবার করে চলে
+    students.forEach(function (s) {
+      let result = s.number >= 40 ? "পাস" : "ফেল";
+      html += "<p>" + s.naam + ": " + s.number + " → " + result + "</p>";
+    });
+    document.getElementById("out").innerHTML = html;
+  <\/script>
+
+</body>
+</html>`},
+{t:"১১. ডার্ক মোড বানাই (অ্যাডভান্স)",d:"<p><code>classList.toggle</code> দিয়ে এলিমেন্টে ক্লাস যোগ বা বাদ দেওয়া যায়। CSS-এ ওই ক্লাসের নকশা দিয়ে রাখলে এক ক্লিকেই পুরো পেজ বদলে যায়, ঠিক এই সাইটের ডার্ক মোডের মতো।</p>",k:"ডার্ক মোডের ব্যাকগ্রাউন্ড #222 করুন।",c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার পেজ</title>
+  <style>
+    body { transition: .3s; font-family: sans-serif; padding: 16px; }
+    /* dark ক্লাস থাকলে এই নকশা */
+    body.dark { background: #111; color: white; }
+  </style>
+</head>
+<body>
+
+  <h3>আমার পেজ</h3>
+  <button id="b">🌙 ডার্ক মোড</button>
+  <script>
+    document.getElementById("b").addEventListener("click", function () {
+      // toggle: ক্লাস থাকলে সরায়, না থাকলে যোগ করে
+      document.body.classList.toggle("dark");
+      // contains: ক্লাসটি এখন আছে কি না জানায়
+      this.innerText = document.body.classList.contains("dark") ? "☀️ লাইট মোড" : "🌙 ডার্ক মোড";
+    });
+  <\/script>
+
+</body>
+</html>`}
+],
+py:[
+{t:"১. প্রথম প্রোগ্রাম ও ভ্যারিয়েবল",d:"<p>Python সহজ ভাষা। <code>print()</code> দিয়ে পর্দায় লেখা দেখানো হয়, <code>#</code> দিয়ে মন্তব্য লেখা হয়। ভ্যারিয়েবলের জন্য আলাদা করে ধরন লিখতে হয় না।</p>",k:"নিজের নাম আর বয়স বসিয়ে দেখুন।",c:`# # দিয়ে মন্তব্য লেখা হয়
+# print দিয়ে পর্দায় লেখা দেখায়
+print("হ্যালো, পাইথন!")
+# ভ্যারিয়েবল: নাম = মান
+naam = "রহিম"
+boyosh = 20
+# কমা দিলে মাঝে ফাঁক বসে
+print("আমার নাম", naam)
+print("বয়স:", boyosh)`,o:`হ্যালো, পাইথন!
+আমার নাম রহিম
+বয়স: 20`},
+{t:"২. ডেটা টাইপ ও গণিত",d:"<p>প্রধান ধরন: <code>int</code> (পূর্ণ সংখ্যা), <code>float</code> (দশমিক), <code>str</code> (লেখা), <code>bool</code> (সত্য/মিথ্যা)। <code>f\"...\"</code> দিয়ে লেখার ভেতরে ভ্যারিয়েবল বসানো যায়।</p>",k:"a এর মান বদলে দেখুন কী আসে।",c:`# int (পূর্ণ সংখ্যা)
+a = 10
+# float (দশমিক সংখ্যা)
+b = 3.5
+# str (লেখা)
+naam = "করিম"
+# bool (সত্য/মিথ্যা)
+ok = True
+# যোগ
+print(a + b)
+# // ভাগফল (পূর্ণ সংখ্যা)
+print(a // 3)
+# % ভাগশেষ
+print(a % 3)
+# ** ঘাত (১০ এর বর্গ)
+print(a ** 2)
+# type দিয়ে ধরন জানা যায়
+print(type(b))
+# f-string: {} এর ভেতরে ভ্যারিয়েবল বসে
+print(f"{naam} এর বয়স {a} বছর")`,o:`13.5
+3
+1
+100
+<class 'float'>
+করিম এর বয়স 10 বছর`},
+{t:"৩. if / elif / else",d:"<p>Python-এ শর্তের পর কোলন (<code>:</code>) দিতে হয় এবং ভেতরের কোড ডানে সরিয়ে (indent) লিখতে হয়। এটাই Python-এর বিশেষ নিয়ম।</p>",k:"number ৯০ করে দেখুন।",c:`number = 75
+# কোলন (:) আর ভেতরে ঢুকিয়ে (indent) লিখতে হয়
+if number >= 80:
+    print("A+")
+# elif = আগের শর্ত না মিললে এটা দেখো
+elif number >= 40:
+    print("পাস")
+else:
+    print("ফেল")`,o:`পাস`},
+{t:"৪. লুপ ও লিস্ট",d:"<p>লিস্ট <code>[ ]</code> দিয়ে অনেক মান রাখা যায়। <code>for</code> লুপ প্রতিটি মানে একে একে যায়। <code>range(3)</code> মানে ০, ১, ২।</p>",k:"লিস্টে আরেকটি ফল যোগ করুন।",c:`# লিস্ট
+fol = ["আম", "জাম", "কলা"]
+# শেষে নতুন মান যোগ
+fol.append("লিচু")
+# len = কয়টি মান আছে
+print(len(fol))
+# প্রতিটি মানের জন্য একবার করে চলে
+for f in fol:
+    print("ফল:", f)
+# range(3) = ০, ১, ২
+for i in range(3):
+    print(i)`,o:`4
+ফল: আম
+ফল: জাম
+ফল: কলা
+ফল: লিচু
+0
+1
+2`},
+{t:"৫. ফাংশন ও ডিকশনারি (অ্যাডভান্স)",d:"<p><code>def</code> দিয়ে ফাংশন বানানো হয়। ডিকশনারিতে তথ্য <code>key: value</code> আকারে থাকে, যেমন একজন ছাত্রের নাম ও নম্বর।</p>",k:"ডিকশনারিতে \"boyosh\" নামে একটি key যোগ করুন।",c:`# def দিয়ে ফাংশন বানাই
+def jog(a, b):
+    # return = ফলাফল ফেরত
+    return a + b
+
+print(jog(3, 4))
+
+# ডিকশনারি: key: value আকারে তথ্য
+chhatro = {"naam": "রহিম", "number": 80}
+# key দিয়ে মান পাই
+print(chhatro["naam"])
+# মান বদলানো
+chhatro["number"] = 90
+# key আর value দুটোই পাই
+for key, value in chhatro.items():
+    print(key, "=", value)`,o:`7
+রহিম
+naam = রহিম
+number = 90`},
+{t:"৬. ক্লাস ও অবজেক্ট (অ্যাডভান্স)",d:"<p>ক্লাস হলো ছাঁচ, অবজেক্ট হলো ছাঁচ থেকে তৈরি আসল জিনিস। এভাবে কোডকে গুছিয়ে লেখাকে বলে OOP।</p>",k:"আরেকজন ছাত্র বানিয়ে ফলাফল দেখুন।",c:`# class হলো ছাঁচ
+class Chhatro:
+    def __init__(self, naam, number): # বানানোর সময় নিজে থেকে চলে
+        # self = এই অবজেক্ট নিজে
+        self.naam = naam
+        self.number = number
+
+    # ক্লাসের ভেতরের ফাংশনকে মেথড বলে
+    def result(self):
+        return "পাস" if self.number >= 40 else "ফেল"
+
+# ছাঁচ থেকে অবজেক্ট বানাই
+a = Chhatro("রহিম", 80)
+b = Chhatro("করিম", 30)
+print(a.naam, a.result())
+print(b.naam, b.result())`,o:`রহিম পাস
+করিম ফেল`},
+{t:"৭. লিস্ট কম্প্রিহেনশন ও try/except (অ্যাডভান্স)",d:"<p>এক লাইনে নতুন লিস্ট বানানোকে বলে list comprehension। <code>try/except</code> দিয়ে ভুল হলেও প্রোগ্রাম না থেমে সামলানো যায়।</p>",k:"শূন্য দিয়ে ভাগের বদলে 10 / 2 করে দেখুন।",c:`songkha = [1, 2, 3, 4, 5]
+# প্রতিটি সংখ্যার বর্গ
+borgo = [n * n for n in songkha]
+# if দিয়ে শুধু জোড় রাখি
+jor = [n for n in songkha if n % 2 == 0]
+print(borgo)
+print(jor)
+# ভুল হতে পারে এমন কোড এখানে
+try:
+    print(10 / 0)
+# ভুল হলে প্রোগ্রাম না থেমে এখানে আসে
+except ZeroDivisionError:
+    print("শূন্য দিয়ে ভাগ করা যায় না")
+# ভুল হোক বা না হোক, এটা চলবেই
+finally:
+    print("কাজ শেষ")`,o:`[1, 4, 9, 16, 25]
+[2, 4]
+শূন্য দিয়ে ভাগ করা যায় না
+কাজ শেষ`},
+{t:"৮. while লুপ, break ও continue",d:"<p><code>while</code> শর্ত সত্য থাকা পর্যন্ত বারবার চলে। <code>break</code> লুপ থামায়, <code>continue</code> এই ধাপ বাদ দিয়ে পরেরটায় যায়।</p>",k:"n কে ৭ পর্যন্ত চালানো ভাবুন।",c:`# while: শর্ত সত্য থাকলে বারবার চলে
+n = 1
+while n <= 5:
+    print("n =", n)
+    # না বাড়ালে লুপ কখনো থামত না
+    n += 1
+
+# break: লুপ সঙ্গে সঙ্গে থামায়
+for i in range(1, 10):
+    if i == 4:
+        break
+    print("break এর আগে:", i)
+
+# continue: এই ধাপ বাদ দিয়ে পরেরটায় যায়
+for i in range(1, 6):
+    # জোড় হলে বাদ
+    if i % 2 == 0:
+        continue
+    print("বিজোড়:", i)`,o:`n = 1
+n = 2
+n = 3
+n = 4
+n = 5
+break এর আগে: 1
+break এর আগে: 2
+break এর আগে: 3
+বিজোড়: 1
+বিজোড়: 3
+বিজোড়: 5`},
+{t:"৯. স্ট্রিং, টাপল ও সেট",d:"<p>স্ট্রিংয়ের অনেক কাজের মেথড আছে। <b>টাপল</b> <code>( )</code> বদলানো যায় না। <b>সেট</b> <code>{ }</code> একই মান দুইবার রাখে না। <code>f\"...\"</code> দিয়ে লেখার ভেতরে মান বসানো যায়।</p>",k:"সেটে আরও কয়েকটি সংখ্যা ভাবুন।",c:`# স্ট্রিং মেথড
+naam = "  Rahim Uddin  "
+# দুই পাশের ফাঁকা বাদ
+print(naam.strip())
+# বড় হাতের অক্ষর
+print(naam.strip().upper())
+# ছোট হাতের অক্ষর
+print(naam.strip().lower())
+# কমা দিয়ে ভেঙে লিস্ট
+print("a,b,c".split(","))
+boyosh = 20
+# f-string
+print(f"আমার বয়স {boyosh} বছর")
+
+# tuple: একবার বানালে বদলানো যায় না
+point = (10, 20)
+# ভেঙে দুই ভ্যারিয়েবলে নেওয়া
+x, y = point
+print(x, y)
+
+# set: একই মান দুইবার থাকে না
+nums = {1, 2, 2, 3, 3, 3}
+print(nums)
+# আছে কি না
+print(2 in nums)`,o:`Rahim Uddin
+RAHIM UDDIN
+rahim uddin
+['a', 'b', 'c']
+আমার বয়স 20 বছর
+10 20
+{1, 2, 3}
+True`},
+{t:"১০. *args, **kwargs ও রিকার্সন (অ্যাডভান্স)",d:"<p><code>*args</code> যত খুশি মান নেয়, <code>**kwargs</code> নাম দিয়ে যত খুশি মান নেয়। <b>রিকার্সন</b> মানে ফাংশন নিজেই নিজেকে ডাকে। থামার শর্ত অবশ্যই লাগে।</p>",k:"factorial(6) এর মান ভাবুন।",c:`# *args: যত খুশি মান নেওয়া যায় (টাপল হিসেবে আসে)
+def jog(*numbers):
+    return sum(numbers)
+
+print(jog(1, 2, 3))
+print(jog(10, 20, 30, 40))
+
+# **kwargs: নাম দিয়ে যত খুশি মান (ডিকশনারি হিসেবে আসে)
+def porichoy(**tothyo):
+    for key, value in tothyo.items():
+        print(key, "->", value)
+
+porichoy(naam="রহিম", boyosh=20)
+
+# recursion: ফাংশন নিজেই নিজেকে ডাকে
+def factorial(n):
+    # থামার শর্ত না থাকলে অসীম চলত
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))`,o:`6
+100
+naam -> রহিম
+boyosh -> 20
+120`},
+{t:"১১. ইনহেরিটেন্স ও super (অ্যাডভান্স)",d:"<p>এক ক্লাস অন্য ক্লাসের সব গুণ পেতে পারে (<code>class Dog(Animal)</code>)। <code>super()</code> দিয়ে মায়ের ক্লাসের কাজ ডাকা যায়। একই নামের মেথড বদলে নিলে বলে <b>override</b>।</p>",k:"Cow ক্লাস ভাবুন, শব্দ \"হাম্বা\"।",c:`class Animal:
+    def __init__(self, naam):
+        self.naam = naam
+    def sound(self):
+        return "কিছু একটা শব্দ"
+
+# Dog, Animal এর সব গুণ পায়
+class Dog(Animal):
+    def __init__(self, naam, jat):
+        # মায়ের (Animal) __init__ ডাকি
+        super().__init__(naam)
+        self.jat = jat
+    # নিজের মতো বদলে নিলাম (override)
+    def sound(self):
+        return "ঘেউ ঘেউ"
+
+class Cat(Animal):
+    def sound(self):
+        return "মিউ মিউ"
+
+for pani in [Dog("টমি", "দেশি"), Cat("মিনি")]:
+    # একই কোড, ভিন্ন ফল
+    print(pani.naam, ":", pani.sound())`,o:`টমি : ঘেউ ঘেউ
+মিনি : মিউ মিউ`},
+{t:"১২. মডিউল, ফাইল ও finally (অ্যাডভান্স)",d:"<p><code>import</code> দিয়ে তৈরি করা মডিউল আনা যায়। <code>with open()</code> দিয়ে ফাইল পড়া ও লেখা হয় (শেষে নিজে থেকেই বন্ধ হয়)। <code>finally</code> ভুল হোক বা না হোক সবসময় চলে।</p>",k:"আরেকটি লাইন ফাইলে লিখুন।",c:`# মডিউল আনা
+import math
+# বর্গমূল
+print(math.sqrt(16))
+print(math.pi)
+
+# ফাইলে লেখা: with ব্যবহার করলে নিজে থেকেই বন্ধ হয়
+with open("notun.txt", "w", encoding="utf-8") as f:
+    print("প্রথম লাইন", file=f)
+    print("দ্বিতীয় লাইন", file=f)
+
+# ফাইল পড়া
+with open("notun.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+
+# ফাইল না থাকলে ভুল সামলানো
+try:
+    open("nei.txt")
+except FileNotFoundError:
+    print("ফাইল পাওয়া যায়নি")
+# ভুল হোক বা না হোক, শেষে চলবেই
+finally:
+    print("শেষ")`,o:`4.0
+3.141592653589793
+প্রথম লাইন
+দ্বিতীয় লাইন
+ফাইল পাওয়া যায়নি
+শেষ`}
+],
+java:[
+{t:"১. প্রথম প্রোগ্রাম",d:"<p>Java-তে প্রতিটি প্রোগ্রামে একটি <code>class</code> ও <code>main</code> মেথড লাগে। প্রতিটি লাইনের শেষে <code>;</code> দিতে হয়। <code>System.out.println</code> দিয়ে লেখা দেখানো হয়।</p>",k:"নিজের নাম আর বয়স বসিয়ে দেখুন।",c:`// প্রতিটি Java প্রোগ্রামে একটি class আর main মেথড লাগে
+public class Main {
+    public static void main(String[] args) {
+        // println = লেখা দেখিয়ে নতুন লাইন
+        System.out.println("হ্যালো, Java!");
+        // String = লেখা
+        String naam = "রহিম";
+        // int = পূর্ণ সংখ্যা
+        int boyosh = 20;
+        // লাইনের শেষে ; দিতে হয়
+        System.out.println("নাম: " + naam + ", বয়স: " + boyosh);
+    }
+}`,o:`হ্যালো, Java!
+নাম: রহিম, বয়স: 20`},
+{t:"২. ডেটা টাইপ",d:"<p>Java-তে ভ্যারিয়েবলের ধরন আগে লিখে দিতে হয়। দুটি <code>int</code> ভাগ করলে ফলাফলও পূর্ণ সংখ্যা হয়।</p>",k:"a এর মান ১২ করে ভাগফল দেখুন।",c:`public class Main {
+    public static void main(String[] args) {
+        // পূর্ণ সংখ্যা
+        int a = 10;
+        // দশমিক সংখ্যা
+        double b = 3.5;
+        // একটি অক্ষর (একক উদ্ধৃতি চিহ্ন)
+        char c = 'A';
+        // সত্য/মিথ্যা
+        boolean ok = true;
+        System.out.println(a + b);
+        // দুটো int হলে ভাগফল পূর্ণ সংখ্যা
+        System.out.println(a / 3);
+        // ভাগশেষ
+        System.out.println(a % 3);
+        System.out.println(c);
+        System.out.println(ok);
+    }
+}`,o:`13.5
+3
+1
+A
+true`},
+{t:"৩. if else ও switch",d:"<p><code>if / else if / else</code> দিয়ে শর্ত দেখা হয়। অনেক বিকল্পের একটি বাছতে <code>switch</code> ব্যবহার হয়।</p>",k:"din এর মান ১ করে দেখুন।",c:`public class Main {
+    public static void main(String[] args) {
+        int number = 75;
+        if (number >= 80) {
+            System.out.println("A+");
+        // else if = আগের শর্ত না মিললে
+        } else if (number >= 40) {
+            System.out.println("পাস");
+        } else {
+            System.out.println("ফেল");
+        }
+        int din = 2;
+        // switch: অনেক বিকল্পের একটি বাছে
+        switch (din) {
+            // break না দিলে নিচেরটাও চলে
+            case 1: System.out.println("শনিবার"); break;
+            case 2: System.out.println("রবিবার"); break;
+            default: System.out.println("অন্য দিন");
+        }
+    }
+}`,o:`পাস
+রবিবার`},
+{t:"৪. লুপ ও অ্যারে",d:"<p>অ্যারেতে একই ধরনের অনেক মান থাকে, আকার আগে ঠিক করা। <code>for</code> লুপ ও <code>for-each</code> দিয়ে মানগুলোতে ঘোরা যায়।</p>",k:"অ্যারেতে আরেকটি ফল যোগ করুন।",c:`public class Main {
+    public static void main(String[] args) {
+        // অ্যারে: একই ধরনের অনেক মান
+        String[] fol = {"আম", "জাম", "কলা"};
+        // length = কয়টি মান
+        System.out.println(fol.length);
+        // সাধারণ for লুপ
+        for (int i = 0; i < fol.length; i++) {
+            System.out.println(i + ": " + fol[i]);
+        }
+        // for-each: প্রতিটি মান একে একে
+        for (String f : fol) {
+            System.out.println("ফল: " + f);
+        }
+    }
+}`,o:`3
+0: আম
+1: জাম
+2: কলা
+ফল: আম
+ফল: জাম
+ফল: কলা`},
+{t:"৫. মেথড (অ্যাডভান্স)",d:"<p>মেথডে ইনপুট দেওয়া যায় এবং <code>return</code> দিয়ে ফলাফল ফেরত আনা যায়। <code>void</code> মানে কিছু ফেরত দেয় না।</p>",k:"গুণ করার একটি মেথড বানান।",c:`public class Main {
+    // int জানায় এই মেথড একটি int ফেরত দেয়; (int a, int b) হলো ইনপুট
+    static int jog(int a, int b) {
+        return a + b;
+    }
+    // void: কিছু ফেরত দেয় না
+    static void shuvo(String naam) {
+        System.out.println("শুভেচ্ছা, " + naam);
+    }
+    public static void main(String[] args) {
+        System.out.println(jog(3, 4));
+        shuvo("রহিম");
+    }
+}`,o:`7
+শুভেচ্ছা, রহিম`},
+{t:"৬. ক্লাস ও অবজেক্ট (অ্যাডভান্স)",d:"<p>Java-র মূল শক্তি OOP। <code>private</code> দিয়ে তথ্য লুকানো হয়, constructor দিয়ে অবজেক্টের শুরুর মান দেওয়া হয়, <code>new</code> দিয়ে অবজেক্ট বানানো হয়।</p>",k:"তৃতীয় একজন ছাত্র বানান।",c:`// class হলো ছাঁচ
+class Chhatro {
+    // private: বাইরে থেকে সরাসরি বদলানো যায় না
+    private String naam;
+    private int number;
+    Chhatro(String naam, int number) { // constructor: অবজেক্ট বানানোর সময় চলে
+        // this = এই অবজেক্ট নিজে
+        this.naam = naam;
+        this.number = number;
+    }
+    String result() {
+        return number >= 40 ? "পাস" : "ফেল";
+    }
+    // getter: private মান পড়ার মেথড
+    String getNaam() { return naam; }
+}
+public class Main {
+    public static void main(String[] args) {
+        // new দিয়ে অবজেক্ট বানাই
+        Chhatro a = new Chhatro("রহিম", 80);
+        Chhatro b = new Chhatro("করিম", 30);
+        System.out.println(a.getNaam() + " " + a.result());
+        System.out.println(b.getNaam() + " " + b.result());
+    }
+}`,o:`রহিম পাস
+করিম ফেল`},
+{t:"৭. ইনহেরিটেন্স ও ArrayList (অ্যাডভান্স)",d:"<p><code>extends</code> দিয়ে একটি ক্লাস অন্য ক্লাসের গুণ পায় (ইনহেরিটেন্স)। <code>ArrayList</code> হলো আকার বাড়ে-কমে এমন তালিকা।</p>",k:"list এ আরেকটি ফল যোগ করুন।",c:`// ArrayList ব্যবহারের জন্য আনি
+import java.util.ArrayList;
+class Pani {
+    void kotha() { System.out.println("..."); }
+}
+// extends = Pani এর সব গুণ পাওয়া
+class Biral extends Pani {
+    @Override
+    // নিজের মতো বদলানো
+    void kotha() { System.out.println("মিউ মিউ"); }
+}
+public class Main {
+    public static void main(String[] args) {
+        // বাড়ে-কমে এমন তালিকা
+        ArrayList<String> list = new ArrayList<>();
+        list.add("আম");
+        list.add("জাম");
+        // মুছে ফেলা
+        list.remove("আম");
+        System.out.println(list);
+        new Biral().kotha();
+    }
+}`,o:`[জাম]
+মিউ মিউ`},
+{t:"৮. while, do-while ও break/continue",d:"<p><code>while</code> আগে শর্ত দেখে। <code>do-while</code> অন্তত একবার চলে, পরে শর্ত দেখে। <code>break</code> লুপ থামায়, <code>continue</code> ধাপ বাদ দেয়।</p>",k:"k এর শুরুর মান ৫ করলে কী হবে ভাবুন।",c:`public class Main {
+    public static void main(String[] args) {
+        // while: আগে শর্ত দেখে, তারপর চালায়
+        int n = 1;
+        while (n <= 3) {
+            System.out.println("n = " + n);
+            n++;
+        }
+        // do-while: অন্তত একবার চলবেই, পরে শর্ত দেখে
+        int k = 10;
+        do {
+            System.out.println("k = " + k);
+            k++;
+        } while (k < 10);
+        // break ও continue
+        for (int i = 1; i <= 6; i++) {
+            // লুপ থামাও
+            if (i == 5) break;
+            // জোড় হলে বাদ
+            if (i % 2 == 0) continue;
+            System.out.println("i = " + i);
+        }
+    }
+}`,o:`n = 1
+n = 2
+n = 3
+k = 10
+i = 1
+i = 3`},
+{t:"৯. String ও Math মেথড",d:"<p>String-এর অনেক তৈরি মেথড আছে। লেখা মেলাতে <code>==</code> নয়, <code>equals()</code> ব্যবহার করতে হয়। <code>Math</code> ক্লাসে গণিতের কাজ আছে।</p>",k:"Math.min() ব্যবহার করে দেখুন।",c:`public class Main {
+    public static void main(String[] args) {
+        String naam = "  Rahim Uddin ";
+        // দুই পাশের ফাঁকা বাদ
+        System.out.println(naam.trim());
+        System.out.println(naam.trim().toUpperCase()); // বড় হাতের অক্ষর
+        // অক্ষর সংখ্যা
+        System.out.println(naam.trim().length());
+        // আছে কি না
+        System.out.println(naam.contains("Uddin"));
+        // ০ নম্বর অক্ষর
+        System.out.println(naam.trim().charAt(0));
+        // লেখা মেলানো
+        System.out.println("Java".equals("Java"));
+        // Math ক্লাস
+        System.out.println(Math.max(5, 9));
+        System.out.println(Math.sqrt(49));
+        System.out.println(Math.pow(2, 10));
+        System.out.println(Math.round(4.6));
+        // String.format: সাজিয়ে লেখা
+        System.out.println(String.format("পাই = %.2f", Math.PI));
+    }
+}`,o:`Rahim Uddin
+RAHIM UDDIN
+11
+true
+R
+true
+9
+7.0
+1024.0
+5
+পাই = 3.14`},
+{t:"১০. ইন্টারফেস ও পলিমরফিজম (অ্যাডভান্স)",d:"<p><code>interface</code> বলে দেয় কোন কাজগুলো থাকতেই হবে। <code>implements</code> দিয়ে ক্লাস তা মেনে চলে। একই টাইপে ভিন্ন ভিন্ন অবজেক্ট রাখাকে বলে <b>পলিমরফিজম</b>।</p>",k:"Triangle ক্লাস ভাবুন (½ × ভূমি × উচ্চতা)।",c:`// interface: কী কী কাজ থাকতেই হবে তার তালিকা
+interface Shape {
+    double area();
+}
+// implements = তালিকা মেনে চলা
+class Circle implements Shape {
+    double r;
+    Circle(double r) { this.r = r; }
+    public double area() { return 3.14 * r * r; }
+}
+class Rectangle implements Shape {
+    double w, h;
+    Rectangle(double w, double h) { this.w = w; this.h = h; }
+    public double area() { return w * h; }
+}
+public class Main {
+    public static void main(String[] args) {
+        // Shape টাইপে দুই রকম অবজেক্ট রাখা যায়
+        Shape[] shapes = { new Circle(2), new Rectangle(3, 4) };
+        for (Shape s : shapes) {
+            System.out.println(s.area());
+        }
+    }
+}`,o:`12.56
+12.0`},
+{t:"১১. HashMap ও Exception (অ্যাডভান্স)",d:"<p><code>HashMap</code> চাবি ও মানের জোড়া রাখে। <code>try-catch-finally</code> দিয়ে ভুল সামলানো হয়, ফলে প্রোগ্রাম হঠাৎ থেমে যায় না।</p>",k:"আরেকজনের নম্বর put করুন।",c:`import java.util.HashMap;
+public class Main {
+    public static void main(String[] args) {
+        // HashMap: চাবি ও মানের জোড়া
+        HashMap<String, Integer> number = new HashMap<>();
+        number.put("রহিম", 80);
+        number.put("করিম", 35);
+        // চাবি দিয়ে মান
+        System.out.println(number.get("রহিম"));
+        // চাবি আছে কি না
+        System.out.println(number.containsKey("সালমা"));
+        System.out.println(number.size());
+
+        // try-catch: ভুল হলেও প্রোগ্রাম থামে না
+        try {
+            // ভুল এখানে
+            int a = 10 / 0;
+            System.out.println(a);
+        } catch (ArithmeticException e) {
+            System.out.println("শূন্য দিয়ে ভাগ করা যায় না");
+        } finally {
+            System.out.println("finally সবসময় চলে");
+        }
+    }
+}`,o:`80
+false
+2
+শূন্য দিয়ে ভাগ করা যায় না
+finally সবসময় চলে`},
+{t:"১২. static, enum ও StringBuilder (অ্যাডভান্স)",d:"<p><code>static</code> মান সব অবজেক্টের জন্য একটাই থাকে। <code>enum</code> নির্দিষ্ট কয়েকটি মানের তালিকা। <code>StringBuilder</code> দিয়ে বারবার লেখা জোড়া দ্রুত হয়।</p>",k:"enum এ HOLUD যোগ করুন।",c:`class Counter {
+    // static: সব অবজেক্টের জন্য একটাই
+    static int total = 0;
+    Counter() { total++; }
+}
+// enum: নির্দিষ্ট কয়েকটি মানের তালিকা
+enum Rong { LAL, SOBUJ, NIL }
+public class Main {
+    public static void main(String[] args) {
+        new Counter(); new Counter(); new Counter();
+        System.out.println("অবজেক্ট: " + Counter.total);
+        Rong r = Rong.SOBUJ;
+        switch (r) {
+            case LAL: System.out.println("থামো"); break;
+            case SOBUJ: System.out.println("যাও"); break;
+            default: System.out.println("অন্য");
+        }
+        // StringBuilder: বারবার লেখা জোড়ার দ্রুত উপায়
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= 3; i++) sb.append(i).append(" ");
+        System.out.println(sb.toString().trim());
+    }
+}`,o:`অবজেক্ট: 3
+যাও
+1 2 3`}
+],
+php:[
+{t:"১. প্রথম প্রোগ্রাম",d:"<p>PHP কোড <code>&lt;?php</code> দিয়ে শুরু হয় এবং সার্ভারে চলে। ভ্যারিয়েবল <code>$</code> দিয়ে শুরু হয়। <code>echo</code> দিয়ে লেখা দেখানো হয়।</p>",k:"নিজের নাম বসিয়ে দেখুন।",c:`<?php
+// PHP কোড <?php দিয়ে শুরু হয়। // দিয়ে মন্তব্য
+// echo দিয়ে লেখা দেখায়
+echo "হ্যালো, PHP!<br>";
+// $ দিয়ে ভ্যারিয়েবল শুরু হয়
+$naam = "রহিম";
+$boyosh = 20;
+// " " এর ভেতরে ভ্যারিয়েবল সরাসরি বসে
+echo "নাম: $naam, বয়স: $boyosh";
+?>`,o:`হ্যালো, PHP!
+নাম: রহিম, বয়স: 20`},
+{t:"২. ডেটা টাইপ ও অপারেটর",d:"<p>PHP-তে <code>.</code> (ডট) দিয়ে লেখা জোড়া লাগানো হয়। <code>var_dump</code> ধরন ও মান দুটোই দেখায়।</p>",k:"$a এর মান বদলে দেখুন।",c:`<?php
+// integer
+$a = 10;
+// float
+$b = 3.5;
+// string
+$naam = "করিম";
+// boolean
+$ok = true;
+// . (ডট) দিয়ে লেখা জোড়া লাগে; \\n নতুন লাইন
+echo $a + $b . "\\n";
+// % ভাগশেষ
+echo $a % 3 . "\\n";
+// ** ঘাত
+echo $a ** 2 . "\\n";
+echo $naam . " এর বয়স " . $a . " বছর\\n";
+// var_dump ধরন আর মান দুটোই দেখায়
+var_dump($b);
+?>`,o:`13.5
+1
+100
+করিম এর বয়স 10 বছর
+float(3.5)`},
+{t:"৩. if / elseif / else",d:"<p>PHP-তে শর্ত <code>( )</code> এর ভেতরে এবং কাজ <code>{ }</code> এর ভেতরে লিখতে হয়।</p>",k:"$number ৩০ করে দেখুন।",c:`<?php
+$number = 75;
+if ($number >= 80) {
+    echo "A+";
+// elseif = আগের শর্ত না মিললে
+} elseif ($number >= 40) {
+    echo "পাস";
+} else {
+    echo "ফেল";
+}
+?>`,o:`পাস`},
+{t:"৪. লুপ ও অ্যারে",d:"<p>অ্যারেতে অনেক মান থাকে। <code>foreach</code> দিয়ে প্রতিটি মানে ঘোরা যায়। <code>count()</code> দিয়ে মানের সংখ্যা জানা যায়।</p>",k:"অ্যারেতে আরেকটি ফল যোগ করুন।",c:`<?php
+// অ্যারে
+$fol = ["আম", "জাম", "কলা"];
+// [] দিয়ে শেষে নতুন মান যোগ
+$fol[] = "লিচু";
+// count = কয়টি মান
+echo count($fol) . "\\n";
+// foreach: প্রতিটি মানের জন্য
+foreach ($fol as $f) {
+    echo "ফল: $f\\n";
+}
+// সাধারণ for লুপ
+for ($i = 1; $i <= 3; $i++) {
+    echo $i . " ";
+}
+?>`,o:`4
+ফল: আম
+ফল: জাম
+ফল: কলা
+ফল: লিচু
+1 2 3 `},
+{t:"৫. ফাংশন ও অ্যাসোসিয়েটিভ অ্যারে (অ্যাডভান্স)",d:"<p><code>function</code> দিয়ে ফাংশন বানানো হয়। অ্যাসোসিয়েটিভ অ্যারেতে তথ্য <code>key => value</code> আকারে থাকে।</p>",k:"\"boyosh\" নামে একটি key যোগ করুন।",c:`<?php
+// function দিয়ে ফাংশন বানাই
+function jog($a, $b) {
+    return $a + $b;
+}
+echo jog(3, 4) . "\\n";
+// অ্যাসোসিয়েটিভ অ্যারে: key => value আকারে তথ্য
+$chhatro = ["naam" => "রহিম", "number" => 80];
+// key দিয়ে মান পাই
+echo $chhatro["naam"] . "\\n";
+// মান বদলানো
+$chhatro["number"] = 90;
+foreach ($chhatro as $key => $value) {
+    echo "$key = $value\\n";
+}
+?>`,o:`7
+রহিম
+naam = রহিম
+number = 90
+`},
+{t:"৬. ফর্মের তথ্য ও নিরাপত্তা (অ্যাডভান্স)",d:"<p>ফর্ম থেকে আসা তথ্য <code>$_POST</code> বা <code>$_GET</code> অ্যারেতে থাকে। <code>htmlspecialchars</code> ক্ষতিকর কোড থেকে বাঁচায়, তাই ব্যবহারকারীর তথ্য দেখানোর আগে সবসময় এটি ব্যবহার করুন।</p>",k:"\"রহিম\" এর বদলে নিজের নাম দিন।",c:`<?php
+// সত্যিকারের ফর্মে $_POST এ তথ্য নিজে থেকে আসে।
+// শেখার জন্য এখানে নিজে বসালাম
+$_POST["naam"] = "রহিম";
+// htmlspecialchars: ক্ষতিকর HTML কোড থেকে বাঁচায়
+// ?? মানে: না থাকলে ডিফল্ট মান "অতিথি"
+$naam = htmlspecialchars($_POST["naam"] ?? "অতিথি");
+echo "স্বাগতম, $naam!";
+?>
+<!-- সত্যিকারের ফর্ম: <form method="post"><input name="naam"><button>পাঠান</button></form> -->`,o:`স্বাগতম, রহিম!`},
+{t:"৭. ক্লাস ও অবজেক্ট (অ্যাডভান্স)",d:"<p>PHP-তেও OOP আছে। <code>-&gt;</code> দিয়ে অবজেক্টের মান ও মেথড পাওয়া যায়, <code>$this</code> মানে অবজেক্ট নিজে।</p>",k:"তৃতীয় একজন ছাত্র বানান।",c:`<?php
+// class হলো ছাঁচ
+class Chhatro {
+    // public: বাইরে থেকেও পাওয়া যায়
+    public $naam;
+    // private: শুধু ক্লাসের ভেতরে
+    private $number;
+    // অবজেক্ট বানানোর সময় চলে
+    function __construct($naam, $number) {
+        // $this = এই অবজেক্ট নিজে
+        $this->naam = $naam;
+        $this->number = $number;
+    }
+    function result() {
+        return $this->number >= 40 ? "পাস" : "ফেল";
+    }
+}
+// new দিয়ে অবজেক্ট
+$a = new Chhatro("রহিম", 80);
+$b = new Chhatro("করিম", 30);
+// -> দিয়ে মান/মেথড পাই
+echo $a->naam . " " . $a->result() . "\\n";
+echo $b->naam . " " . $b->result();
+?>`,o:`রহিম পাস
+করিম ফেল`},
+{t:"৮. switch, while ও do-while",d:"<p><code>switch</code> অনেক শর্তের মধ্যে একটা মেলায়। <code>break</code> না দিলে পরের case-ও চলতে থাকে। <code>while</code> ও <code>do-while</code> শর্ত সত্য থাকা পর্যন্ত বারবার চলে।</p>",k:"$din এর মান \"শনি\" করে দেখুন।",c:`<?php
+$din = "রবি";
+// switch: অনেক শর্তের মধ্যে একটা মেলানো
+switch ($din) {
+    case "শনি":
+        echo "সপ্তাহের শুরু" . PHP_EOL;
+        break;
+    case "রবি":
+        echo "অফিস খোলা" . PHP_EOL;
+        break;
+    default:
+        echo "অন্য দিন" . PHP_EOL;
+}
+// while: শর্ত সত্য থাকলে বারবার
+$n = 1;
+while ($n <= 3) {
+    echo "n = $n" . PHP_EOL;
+    $n++;
+}
+// do-while: অন্তত একবার চলবেই
+$k = 10;
+do {
+    echo "k = $k" . PHP_EOL;
+    $k++;
+} while ($k < 10);
+?>`,o:`অফিস খোলা
+n = 1
+n = 2
+n = 3
+k = 10`},
+{t:"৯. স্ট্রিং ও অ্যারের বিল্ট-ইন ফাংশন",d:"<p>PHP-তে হাজার হাজার তৈরি ফাংশন আছে। <code>trim</code>, <code>strtoupper</code>, <code>str_replace</code> লেখার জন্য; <code>sort</code>, <code>array_map</code>, <code>array_filter</code>, <code>implode</code> অ্যারের জন্য।</p>",k:"array_filter এ ৫ এর বেশি রাখুন।",c:`<?php
+$naam = "  Rahim Uddin ";
+// ফাঁকা বাদ
+echo trim($naam) . PHP_EOL;
+// বড় হাতের
+echo strtoupper(trim($naam)) . PHP_EOL;
+// অক্ষর সংখ্যা
+echo strlen(trim($naam)) . PHP_EOL;
+echo str_contains($naam, "Uddin") ? "আছে" : "নেই";
+echo PHP_EOL;
+
+$numbers = [5, 3, 9, 1];
+// ছোট থেকে বড় সাজানো
+sort($numbers);
+// অ্যারে থেকে লেখা
+echo implode(", ", $numbers) . PHP_EOL;
+// প্রতিটিকে বদলানো
+$double = array_map(fn($n) => $n * 2, $numbers);
+echo implode(", ", $double) . PHP_EOL;
+// শর্ত মেলে এমন রাখা
+$bodo = array_filter($numbers, fn($n) => $n > 3);
+echo implode(", ", $bodo) . PHP_EOL;
+// সব যোগ
+echo array_sum($numbers);
+?>`,o:`Rahim Uddin
+RAHIM UDDIN
+11
+আছে
+1, 3, 5, 9
+2, 6, 10, 18
+5, 9
+18`},
+{t:"১০. ইনহেরিটেন্স ও ইন্টারফেস (অ্যাডভান্স)",d:"<p><code>interface</code> কাজের তালিকা দেয়। <code>abstract</code> ক্লাস থেকে সরাসরি অবজেক্ট হয় না। <code>extends</code> দিয়ে উত্তরাধিকার আর <code>parent::</code> দিয়ে মায়ের কাজ ডাকা যায়।</p>",k:"Square ক্লাস ভাবুন।",c:`<?php
+// কাজের তালিকা
+interface Shape {
+    public function area(): float;
+}
+// সরাসরি অবজেক্ট বানানো যায় না
+abstract class Base implements Shape {
+    public function __construct(protected string $naam) {}
+    public function info(): string {
+        return $this->naam . " এর ক্ষেত্রফল " . $this->area();
+    }
+}
+// extends = উত্তরাধিকার
+class Circle extends Base {
+    public function __construct(private float $r) {
+        // মায়ের constructor ডাকি
+        parent::__construct("বৃত্ত");
+    }
+    public function area(): float { return 3.14 * $this->r * $this->r; }
+}
+class Rect extends Base {
+    public function __construct(private float $w, private float $h) {
+        parent::__construct("আয়তক্ষেত্র");
+    }
+    public function area(): float { return $this->w * $this->h; }
+}
+foreach ([new Circle(2), new Rect(3, 4)] as $shape) {
+    echo $shape->info() . PHP_EOL;
+}
+?>`,o:`বৃত্ত এর ক্ষেত্রফল 12.56
+আয়তক্ষেত্র এর ক্ষেত্রফল 12`},
+{t:"১১. try/catch ও JSON (অ্যাডভান্স)",d:"<p><code>throw</code> দিয়ে ভুল ছোঁড়া ও <code>catch</code> দিয়ে ধরা যায়। <b>JSON</b> হলো অ্যাপ ও ওয়েবসাইটের মধ্যে তথ্য আদান-প্রদানের সাধারণ ভাষা। <code>json_encode</code> ও <code>json_decode</code> দিয়ে বদলানো হয়।</p>",k:"আরেকটি তথ্য student এ যোগ করুন।",c:`<?php
+// throw দিয়ে ভুল ছোঁড়া হয়
+function bhag(int $a, int $b): float {
+    if ($b === 0) {
+        throw new Exception("শূন্য দিয়ে ভাগ করা যায় না");
+    }
+    return $a / $b;
+}
+try {
+    echo bhag(10, 2) . PHP_EOL;
+    echo bhag(10, 0) . PHP_EOL;
+} catch (Exception $e) {
+    echo "ভুল: " . $e->getMessage() . PHP_EOL;
+} finally {
+    echo "শেষ" . PHP_EOL;
+}
+// JSON: অ্যারে থেকে JSON লেখা
+$student = ["naam" => "রহিম", "number" => 80];
+$json = json_encode($student, JSON_UNESCAPED_UNICODE);
+echo $json . PHP_EOL;
+// JSON থেকে অ্যারে ফেরত
+$back = json_decode($json, true);
+echo $back["naam"];
+?>`,o:`5
+ভুল: শূন্য দিয়ে ভাগ করা যায় না
+শেষ
+{"naam":"রহিম","number":80}
+রহিম`},
+{t:"১২. ডেটাবেস (PDO) ও নিরাপদ কুয়েরি (অ্যাডভান্স)",d:"<p><code>PDO</code> দিয়ে PHP থেকে ডেটাবেসে যাওয়া হয়। <code>prepare</code> ও <code>?</code> ব্যবহার করলে ব্যবহারকারীর লেখা সরাসরি SQL-এ বসে না, ফলে <b>SQL injection</b> থেকে নিরাপদ থাকা যায়।</p>",k:"নম্বরের শর্ত ৭০ করে ভাবুন।",c:`<?php
+// SQLite (মেমরিতে) দিয়ে PDO এর উদাহরণ
+$db = new PDO("sqlite::memory:");
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$db->exec("CREATE TABLE student (id INTEGER PRIMARY KEY, naam TEXT, number INTEGER)");
+
+// prepare + ? : মান সরাসরি SQL এ বসাই না
+$stmt = $db->prepare("INSERT INTO student (naam, number) VALUES (?, ?)");
+$stmt->execute(["রহিম", 80]);
+$stmt->execute(["করিম", 35]);
+$stmt->execute(["সালমা", 92]);
+
+// পড়া
+$rows = $db->prepare("SELECT naam, number FROM student WHERE number >= ? ORDER BY number DESC");
+$rows->execute([40]);
+foreach ($rows->fetchAll(PDO::FETCH_ASSOC) as $r) {
+    echo $r["naam"] . ": " . $r["number"] . PHP_EOL;
+}
+?>`,o:`সালমা: 92
+রহিম: 80`}
+],
+proj:[
+{t:"১. নিজের পরিচিতি পেজ",d:"<p><b>HTML + CSS।</b> একটি সুন্দর কার্ড বানাই, যেখানে ছবি (গোল), নাম, পরিচয় ও পছন্দের তালিকা থাকবে। কার্ডের ছায়া ও গ্রেডিয়েন্ট দেখে শিখুন।</p>",tk:["কার্ডে নিজের নাম ও পরিচয় বসান", "পছন্দের তিনটি জিনিস তালিকায় লিখুন", "গ্রেডিয়েন্টের রং নিজের পছন্দমতো বদলান", "একটি বোতাম যোগ করুন, hover করলে রং বদলাক"],c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার প্রজেক্ট</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+    .card {
+      background: white;
+      width: 300px;
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+    .photo {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    h2 { margin: 0; }
+    p  { color: gray; }
+    ul { text-align: left; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="photo"></div>
+    <h2>রহিম উদ্দিন</h2>
+    <p>ছাত্র ও ভবিষ্যৎ ডেভেলপার</p>
+    <ul>
+      <li>ক্রিকেট খেলা</li>
+      <li>বই পড়া</li>
+      <li>কোডিং শেখা</li>
+    </ul>
+  </div>
+
+</body>
+</html>`},
+{t:"২. রেসপনসিভ ল্যান্ডিং পেজ",d:"<p><b>HTML + CSS।</b> একটি কোম্পানির পেজ: ওপরে বড় ব্যানার, নিচে তিনটি সুবিধার বক্স। ফোনের মতো ছোট পর্দায় বক্সগুলো একটার নিচে আরেকটা চলে আসে।</p>",tk:["ব্যানারের লেখা ও রং নিজের মতো করুন", "চতুর্থ একটি সুবিধার বক্স যোগ করুন", "ব্রাউজার ছোট করে ফোনের নকশা দেখুন", "footer যোগ করে যোগাযোগের তথ্য দিন"],c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার প্রজেক্ট</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    .hero {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .hero button {
+      background: white;
+      color: #f5576c;
+      border: 0;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 20px;
+    }
+    .box {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    /* ছোট পর্দায় একটি কলাম */
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>আমাদের নতুন অ্যাপ</h1>
+    <p>সহজ, দ্রুত ও নিরাপদ</p>
+    <button>এখনই শুরু করুন</button>
+  </div>
+  <div class="grid">
+    <div class="box"><h3>⚡ দ্রুত</h3><p>এক ক্লিকেই কাজ শেষ।</p></div>
+    <div class="box"><h3>🔒 নিরাপদ</h3><p>আপনার তথ্য সুরক্ষিত।</p></div>
+    <div class="box"><h3>💸 সাশ্রয়ী</h3><p>দাম সবার নাগালে।</p></div>
+  </div>
+
+</body>
+</html>`},
+{t:"৩. টু-ডু (কাজের তালিকা) অ্যাপ",d:"<p><b>HTML + CSS + JavaScript।</b> নতুন কাজ যোগ করা যায়, কাজে ক্লিক করলে কাটা দাগ পড়ে। এখান থেকে <code>createElement</code> আর <code>classList.toggle</code> হাতে-কলমে শিখবেন।</p>",tk:["কাজ যোগ করে ক্লিক করে কাটা দাগ দেখুন", "প্রতিটি কাজের পাশে ✕ বোতাম বসিয়ে মুছে ফেলার ব্যবস্থা করুন", "Enter চাপলেও কাজ যোগ হোক (keydown ব্যবহার করুন)", "মোট কাজের সংখ্যা দেখান"],c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার প্রজেক্ট</title>
+  <style>
+    body { font-family: sans-serif; max-width: 320px; margin: 20px auto; }
+    .row { display: flex; gap: 6px; }
+    input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #2965f1;
+      color: white;
+    }
+    li { padding: 8px; border-bottom: 1px solid #eee; cursor: pointer; }
+    li.done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+
+  <h2>আমার কাজ</h2>
+  <div class="row">
+    <input id="inp" placeholder="নতুন কাজ লিখুন">
+    <button id="add">যোগ</button>
+  </div>
+  <ul id="list"></ul>
+
+  <script>
+    const inp = document.getElementById("inp");
+    const list = document.getElementById("list");
+
+    document.getElementById("add").onclick = function () {
+      if (inp.value.trim() === "") return;
+
+      const li = document.createElement("li");
+      li.textContent = inp.value;
+      li.onclick = function () { li.classList.toggle("done"); };
+
+      list.appendChild(li);
+      inp.value = "";
+    };
+  <\/script>
+
+</body>
+</html>`},
+{t:"৪. ক্যালকুলেটর",d:"<p><b>HTML + CSS + JavaScript।</b> বোতামের তালিকা থেকে লুপ দিয়ে বোতাম বানানো হয়েছে। একটাই <code>press()</code> ফাংশন সব বোতামের কাজ সামলায়।</p>",tk:["সব সংখ্যা ও + - × ÷ চালিয়ে দেখুন", "দশমিকের জন্য . বোতাম যোগ করুন", "শেষ অক্ষর মোছার ⌫ বোতাম বানান"],c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার প্রজেক্ট</title>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; }
+    .calc { width: 240px; }
+    #screen {
+      background: #111;
+      color: white;
+      font-size: 28px;
+      text-align: right;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    button { padding: 14px; font-size: 18px; border: 0; border-radius: 8px; background: #eee; }
+    .op { background: #f0b400; }
+  </style>
+</head>
+<body>
+
+  <div class="calc">
+    <div id="screen">0</div>
+    <div class="keys" id="keys"></div>
+  </div>
+
+  <script>
+    const keys = ["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"];
+    const screen = document.getElementById("screen");
+    let text = "";
+
+    // তালিকা থেকে বোতাম বানাই
+    keys.forEach(function (k) {
+      const b = document.createElement("button");
+      b.textContent = k;
+      if ("/*-+".includes(k)) b.className = "op";
+      b.onclick = function () { press(k); };
+      document.getElementById("keys").appendChild(b);
+    });
+
+    function press(k) {
+      if (k === "C") {
+        text = "";
+      } else if (k === "=") {
+        try { text = String(Function("return " + text)()); }
+        catch (e) { text = ""; }
+      } else {
+        text += k;
+      }
+      screen.textContent = text || "0";
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"৫. সংখ্যা আন্দাজ করার খেলা",d:"<p><b>JavaScript খেলা।</b> কম্পিউটার ১ থেকে ১০০ এর একটি সংখ্যা ভাবে। আপনি আন্দাজ করেন, সে বলে দেয় আরও বড় না ছোট। <code>Math.random()</code> দিয়ে এলোমেলো সংখ্যা তৈরি হয়।</p>",tk:["খেলে সংখ্যাটি খুঁজে বের করুন", "সর্বোচ্চ ৭ বার সুযোগের নিয়ম বানান", "'আবার খেলুন' বোতাম যোগ করুন"],c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার প্রজেক্ট</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; }
+    input { padding: 8px; width: 80px; text-align: center; font-size: 18px; }
+    button { padding: 9px 18px; border: 0; border-radius: 8px; background: #16a34a; color: white; }
+    #msg { font-size: 20px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <h2>১ থেকে ১০০ এর সংখ্যাটি আন্দাজ করুন</h2>
+  <input id="g" type="number" min="1" max="100">
+  <button onclick="check()">দেখুন</button>
+  <p id="msg"></p>
+
+  <script>
+    // কম্পিউটারের গোপন সংখ্যা
+    const secret = Math.floor(Math.random() * 100) + 1;
+    let chesta = 0;
+
+    function check() {
+      const g = Number(document.getElementById("g").value);
+      const msg = document.getElementById("msg");
+      chesta++;
+
+      if (g === secret) msg.textContent = "🎉 সঠিক! " + chesta + " বারে পেরেছেন";
+      else if (g < secret) msg.textContent = "⬆️ আরও বড় সংখ্যা ভাবুন";
+      else msg.textContent = "⬇️ আরও ছোট সংখ্যা ভাবুন";
+    }
+  <\/script>
+
+</body>
+</html>`},
+{t:"৬. কুইজ অ্যাপ",d:"<p><b>JavaScript।</b> প্রশ্নগুলো অবজেক্টের তালিকায় রাখা আছে। একটি প্রশ্ন দেখিয়ে উত্তরের বোতাম বানানো হয়, সঠিক হলে স্কোর বাড়ে। শেষে মোট স্কোর দেখায়।</p>",tk:["নিজের একটি প্রশ্ন তালিকায় যোগ করুন", "উত্তর ঠিক হলে সবুজ, ভুল হলে লাল রং দেখান", "শেষে 'আবার শুরু' বোতাম দিন"],c:`<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার প্রজেক্ট</title>
+  <style>
+    body { font-family: sans-serif; max-width: 340px; margin: 20px auto; }
+    button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: white;
+      font-size: 16px;
+    }
+    button:hover { background: #eef2ff; }
+  </style>
+</head>
+<body>
+
+  <div id="box"></div>
+
+  <script>
+    // ok = সঠিক উত্তরের নম্বর (০ থেকে গোনা)
+    const quiz = [
+      { q: "HTML কিসের জন্য?", a: ["পেজের কাঠামো", "নকশা", "ডেটাবেস"], ok: 0 },
+      { q: "CSS কিসের জন্য?", a: ["কাঠামো", "নকশা ও রং", "সার্ভার"], ok: 1 },
+      { q: "JavaScript দিয়ে কী হয়?", a: ["পেজে কাজ করানো", "শুধু ছবি আঁকা", "কিছুই না"], ok: 0 }
+    ];
+    let i = 0;
+    let score = 0;
+    const box = document.getElementById("box");
+
+    function show() {
+      if (i >= quiz.length) {
+        box.innerHTML = "<h2>শেষ! স্কোর " + score + "/" + quiz.length + "</h2>";
+        return;
+      }
+      const item = quiz[i];
+      box.innerHTML = "<h3>" + item.q + "</h3>";
+
+      item.a.forEach(function (text, n) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.onclick = function () {
+          if (n === item.ok) score++;
+          i++;
+          show();
+        };
+        box.appendChild(b);
+      });
+    }
+    show();
+  <\/script>
+
+</body>
+</html>`},
+{t:"৭. ছাত্রদের ফলাফল ম্যানেজার (Python)",d:"<p><b>Python।</b> ডিকশনারিতে ছাত্রদের নম্বর রেখে ফাংশন দিয়ে গ্রেড বের করা হয়েছে। গড় ও সেরা ছাত্রও বের হয়। এই প্রজেক্টে ডিকশনারি, ফাংশন, লুপ আর f-string একসাথে কাজ করছে।</p>",tk:["আরেকজন ছাত্র যোগ করুন", "কতজন পাস করেছে তা গুনে দেখান", "সবচেয়ে কম নম্বরের ছাত্র বের করুন"],c:`# ছাত্রের নাম ও নম্বর
+students = {"রহিম": 80, "করিম": 35, "সালমা": 92, "নাসরিন": 53}
+
+# নম্বর থেকে গ্রেড
+def grade(number):
+    if number >= 80:
+        return "A+"
+    elif number >= 60:
+        return "A"
+    elif number >= 40:
+        return "পাস"
+    return "ফেল"
+
+print("--- ফলাফল ---")
+for naam, number in students.items():
+    print(f"{naam}: {number} ({grade(number)})")
+
+# গড় ও সেরা ছাত্র
+average = sum(students.values()) / len(students)
+best = max(students, key=students.get)
+
+print(f"গড় নম্বর: {average:.1f}")
+print(f"সেরা: {best}")`,lg:"py",o:`--- ফলাফল ---
+রহিম: 80 (A+)
+করিম: 35 (ফেল)
+সালমা: 92 (A+)
+নাসরিন: 53 (পাস)
+গড় নম্বর: 65.0
+সেরা: সালমা`},
+{t:"৮. ব্যাংক অ্যাকাউন্ট (Java)",d:"<p><b>Java।</b> একটি <code>Account</code> ক্লাস, যার ব্যালেন্স <code>private</code> (বাইরে থেকে সরাসরি বদলানো যায় না)। জমা ও তোলার মেথডে নিরাপত্তার শর্ত আছে।</p>",tk:["এক অ্যাকাউন্ট থেকে অন্যটিতে টাকা পাঠানোর transfer মেথড বানান", "লেনদেনের ইতিহাস ArrayList এ রাখুন", "ন্যূনতম ব্যালেন্সের একটি নিয়ম দিন"],c:`class Account {
+    private String naam;
+    private double balance;
+
+    Account(String naam, double balance) {
+        this.naam = naam;
+        this.balance = balance;
+    }
+
+    void deposit(double amount) {
+        balance += amount;
+        System.out.println(amount + " টাকা জমা হলো");
+    }
+
+    void withdraw(double amount) {
+        // টাকা কম থাকলে তোলা যাবে না
+        if (amount > balance) {
+            System.out.println("পর্যাপ্ত টাকা নেই");
+            return;
+        }
+        balance -= amount;
+        System.out.println(amount + " টাকা তোলা হলো");
+    }
+
+    void show() {
+        System.out.println(naam + " এর ব্যালেন্স: " + balance);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Account a = new Account("রহিম", 1000);
+        a.deposit(500);
+        a.withdraw(300);
+        a.withdraw(5000);
+        a.show();
+    }
+}`,lg:"java",o:`500.0 টাকা জমা হলো
+300.0 টাকা তোলা হলো
+পর্যাপ্ত টাকা নেই
+রহিম এর ব্যালেন্স: 1200.0`},
+{t:"৯. ছোট দোকানের বিল (PHP)",d:"<p><b>PHP।</b> পণ্যের তালিকা (অ্যারের ভেতরে অ্যারে) থেকে লুপ দিয়ে বিল বানানো হয়। মোট টাকা বেশি হলে ছাড়ও দেওয়া হয়।</p>",tk:["আরেকটি পণ্য যোগ করুন", "পণ্যগুলো দাম অনুযায়ী সাজান (usort)", "বিল বের করার কাজটি আলাদা ফাংশনে ভাগ করুন"],c:`<?php
+$products = [
+    ["naam" => "কলম",   "dam" => 10, "poriman" => 5],
+    ["naam" => "খাতা",  "dam" => 40, "poriman" => 3],
+    ["naam" => "পেনসিল", "dam" => 5,  "poriman" => 10],
+];
+
+$total = 0;
+echo "--- বিল ---" . PHP_EOL;
+
+foreach ($products as $p) {
+    $sum = $p["dam"] * $p["poriman"];
+    $total += $sum;
+    echo $p["naam"] . ": " . $p["poriman"] . " x " . $p["dam"] . " = " . $sum . PHP_EOL;
+}
+echo "মোট: " . $total . " টাকা" . PHP_EOL;
+
+// ২০০ টাকার বেশি হলে ১০% ছাড়
+$discount = $total > 200 ? $total * 10 / 100 : 0;
+echo "ছাড়: " . $discount . " টাকা" . PHP_EOL;
+echo "পরিশোধ: " . ($total - $discount) . " টাকা";
+?>`,lg:"php",o:`--- বিল ---
+কলম: 5 x 10 = 50
+খাতা: 3 x 40 = 120
+পেনসিল: 10 x 5 = 50
+মোট: 220 টাকা
+ছাড়: 22 টাকা
+পরিশোধ: 198 টাকা`}
+]};
+var NOTE="<p>ℹ️ Python, Java ও PHP ব্রাউজারে চলে না, তাই ডানের জায়গায় কোডের <b>আউটপুট</b> দেখানো হয়েছে। নিজের কম্পিউটারে বা অনলাইন কম্পাইলারে কোডটি চালিয়ে মিলিয়ে দেখুন।</p>";
+var X={
+py:/(#[^\n]*)|("""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|((?!))|(\b(?:def|class|import|from|as|if|elif|else|for|while|in|return|True|False|None|and|or|not|try|except|finally|with|lambda|pass|break|continue|print|super|self|yield|raise|is|global|del|assert)\b)|(\b\d+(?:\.\d+)?)/g,
+java:/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|((?!))|(\b(?:public|private|static|void|class|int|double|boolean|char|String|new|if|else|for|while|return|true|false|null|import|extends|this|switch|case|break|default|final|do|continue|interface|implements|abstract|try|catch|finally|throw|enum|static|long|float|protected)\b)|(\b\d+(?:\.\d+)?)/g,
+php:/(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\$\w+|<\?php|\?>)|(\b(?:function|echo|if|elseif|else|for|foreach|while|as|return|true|false|null|class|new|public|private|count|var_dump|switch|case|break|default|continue|do|try|catch|finally|throw|interface|implements|extends|abstract|protected|string|int|float|bool|fn|parent)\b)|(\b\d+(?:\.\d+)?)/g};
+function LG(){return L[cur][idx].lg||cur}
+function hx(s,g){var R=X[g],o="",last=0,m;R.lastIndex=0;while((m=R.exec(s))){o+=esc(s.slice(last,m.index));last=R.lastIndex;o+=sp(m[1]?"cm":m[2]?"str":m[3]?"attr":m[4]?"kw":"num",esc(m[0]))}return o+esc(s.slice(last))}
+var names={html:"HTML",css:"CSS",js:"JavaScript",py:"Python",java:"Java",php:"PHP",proj:"🚀 প্রজেক্ট"},cur="html",idx=0,done={},timer;
+var $=function(i){return document.getElementById(i)};
+var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})};
+try{done=JSON.parse(localStorage.getItem("wsdone")||"{}")}catch(e){done={}}
+function save(){try{localStorage.setItem("wsdone",JSON.stringify(done))}catch(e){}}
+function key(s,i){return s+i}
+var tasks={};try{tasks=JSON.parse(localStorage.getItem("wstask")||"{}")}catch(e){tasks={}}
+function saveT(){try{localStorage.setItem("wstask",JSON.stringify(tasks))}catch(e){}}
+function prog(){var n=0,tot=0,tn=0,tt=0;for(var g in L)L[g].forEach(function(x,i){tot++;if(done[key(g,i)])n++;var c=x.tk?x.tk.length:1;tt+=c;for(var j=0;j<c;j++)if(tasks[g+i+"-"+j])tn++});$("pb").style.width=(n/tot*100)+"%";$("pt").textContent="পাঠ: "+bn(n)+"/"+bn(tot)+" • টাস্ক: "+bn(tn)+"/"+bn(tt)}
+function render(){document.body.dataset.s=cur;
+  $("tabs").innerHTML="";
+  ["html","css","js","py","java","php","proj"].forEach(function(s){
+    var b=document.createElement("button");b.className="tab k-"+s+(s===cur?" on":"");b.textContent=names[s];
+    b.onclick=function(){cur=s;idx=0;render()};$("tabs").appendChild(b)});
+  var arr=L[cur],l=arr[idx];
+  $("list").innerHTML="";
+  arr.forEach(function(x,i){
+    var b=document.createElement("button");
+    b.textContent=x.t;b.className=(i===idx?"on ":"")+(done[key(cur,i)]?"done":"");
+    b.onclick=function(){idx=i;render()};$("list").appendChild(b)});
+  var st=l.o!==undefined;$("ttl").textContent=l.t;$("desc").innerHTML=l.d+(st?NOTE:"");$("rh").textContent=st?"📤 আউটপুট (কোড চালালে যা দেখাবে)":"👀 ফলাফল";$("run").style.display=st?"none":"";var on=$("list").querySelector(".on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+  var tk=l.tk||[l.k];$("task").innerHTML="<b>"+(l.tk?"🚀 প্রজেক্টের কাজ (ধাপে ধাপে করুন)":"🎯 নিজে চেষ্টা করুন")+"</b>"+tk.map(function(t,n){var id=cur+idx+"-"+n;return '<label class="tk"><input type="checkbox" data-k="'+id+'"'+(tasks[id]?" checked":"")+"><span>"+String(t).replace(/<(?!\/?code>)/g,"&lt;")+"</span></label>"}).join("");
+  $("ed").value=l.c;run();sync();
+  prog();
+  $("done").textContent=done[key(cur,idx)]?"✓ শেষ হয়েছে (আবার চাপলে বাতিল)":"✓ পাঠ শেষ করলাম";
+  $("prev").style.visibility=idx>0?"visible":"hidden";
+  $("next").style.visibility=idx<arr.length-1?"visible":"hidden";
+}
+function run(){var l=L[cur][idx];$("pv").srcdoc=l.o!==undefined?'<pre style="font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;margin:12px;white-space:pre-wrap">'+esc(l.o)+'</pre>':$("ed").value}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function sp(c,t){return '<span class="t-'+c+'">'+t+'</span>'}
+function tagHi(t){return t.replace(/^(<\/?)([\w-]+)|("[^"]*")|([\w-]+)(?==)|(\/?>)$/g,function(m,a,b,s,at){if(b)return sp("tag",esc(a+b));if(s)return sp("str",esc(s));if(at)return sp("attr",at);return sp("tag",esc(m))})}
+var RE=/(<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(<\/?[a-zA-Z][^<>]*>)|([a-zA-Z-]+(?=\s*:\s*[^;{}\n]*[;}]))|\b(let|const|var|function|if|else|for|while|return|true|false)\b|(\b\d+(?:\.\d+)?(?:px|%)?)/g;
+function hi(s){var o="",last=0,m;RE.lastIndex=0;while((m=RE.exec(s))){o+=esc(s.slice(last,m.index));last=RE.lastIndex;if(m[1])o+=sp("cm",esc(m[0]));else if(m[2])o+=sp("str",esc(m[0]));else if(m[3])o+=tagHi(m[0]);else if(m[4])o+=sp("pr",m[0]);else if(m[5])o+=sp("kw",m[0]);else o+=sp("num",m[0])}return o+esc(s.slice(last))}
+function sync(){var h=$("hl"),e=$("ed");h.innerHTML=(X[LG()]?hx:hi)(e.value,LG())+"\n";h.scrollTop=e.scrollTop;h.scrollLeft=e.scrollLeft}
+$("run").onclick=run;
+$("ed").oninput=function(){sync();clearTimeout(timer);timer=setTimeout(run,500)};
+$("ed").onscroll=sync;
+$("reset").onclick=function(){$("ed").value=L[cur][idx].c;run();sync()};
+$("prev").onclick=function(){idx--;render()};
+$("next").onclick=function(){idx++;render()};
+$("done").onclick=function(){var k=key(cur,idx);if(done[k])delete done[k];else done[k]=1;save();render()};
+var fs=1,th="light";
+try{fs=parseFloat(localStorage.getItem("wsfs"))||1;th=localStorage.getItem("wsth")==="dark"?"dark":"light"}catch(e){}
+function look(){document.documentElement.style.setProperty("--fs",fs);document.documentElement.dataset.th=th;$("th").textContent=th==="dark"?"☀️":"🌙";try{localStorage.setItem("wsfs",fs);localStorage.setItem("wsth",th)}catch(e){}}
+$("fp").onclick=function(){fs=Math.min(1.5,Math.round((fs+0.1)*10)/10);look()};
+$("fm").onclick=function(){fs=Math.max(0.8,Math.round((fs-0.1)*10)/10);look()};
+$("th").onclick=function(){th=th==="dark"?"light":"dark";look()};
+$("task").onchange=function(e){var k=e.target.dataset.k;if(!k)return;if(e.target.checked)tasks[k]=1;else delete tasks[k];saveT();prog()};
+look();
+render();
+</script>
+</body>
+</html>
